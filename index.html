@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mis guías de estudio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+  :root{--bg:#f6f4ef;--ink:#1d1d1b;--muted:#6b6960;--line:#e2ded4;--card:#fffdf8}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:56px 20px 64px}
+  h1{font:600 clamp(28px,5vw,40px)/1.1 "Space Grotesk",sans-serif;margin:0 0 8px;letter-spacing:-.01em}
+  header p{margin:0;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:40px}
+  .card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:14px;padding:22px;color:inherit;text-decoration:none;transition:transform .15s,box-shadow .15s}
+  .card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.06)}
+  .card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .vc{--accent:#3b5bdb;--soft:#e7ecff}
+  .df{--accent:#d6336c;--soft:#ffe8ef}
+  .tag{align-self:flex-start;font:600 11px/1 Inter,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);background:var(--soft);padding:6px 8px;border-radius:6px}
+  h2{font:600 22px/1.2 "Space Grotesk",sans-serif;margin:14px 0 6px}
+  .card p{margin:0 0 18px;color:var(--muted);font-size:15px;flex:1}
+  .go{font-weight:600;color:var(--accent);font-size:15px}
+  footer{margin-top:40px;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Mis guías de estudio</h1>
+    <p>Las guías interactivas que he publicado en GitHub.</p>
+  </header>
+
+  <div class="grid">
+    <a class="card vc" href="https://yusufcoletti.github.io/guia-vision-por-computador/">
+      <span class="tag">Visión por Computador</span>
+      <h2>Repaso del examen de teoría</h2>
+      <p>Guía interactiva con los temas, test y preguntas de exámenes anteriores.</p>
+      <span class="go">Abrir guía →</span>
+    </a>
+    <a class="card df" href="https://yusufcoletti.github.io/guia-direccion-financiera/">
+      <span class="tag">Dirección Financiera</span>
+      <h2>Guía del 2.º parcial</h2>
+      <p>CAPM, coste de capital, Modigliani-Miller, CMPC y VAA, con calculadoras, test y flashcards.</p>
+      <span class="go">Abrir guía →</span>
+    </a>
+  </div>
+
+  <footer>Yusuf Coletti</footer>
+</div>
+</body>
+</html>
