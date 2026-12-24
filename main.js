@@ -12,7 +12,18 @@ for (let i = 0; i < 16; i++) {
 }
 $$('[data-scores] > div').forEach((row, i) => row.style.setProperty('--i', i));
 
-$$('[data-tiles] li').forEach((tile, i) => tile.style.setProperty('--i', i));
+// Al señalar un módulo se destaca su pieza de la estrella, y al revés
+const rosette = $('[data-rosette]');
+const pieces = $$('[data-piece]'), modules = $$('[data-modules] li');
+[pieces, modules].forEach(group => group.forEach((el, i) => {
+  const mark = on => () => {
+    rosette.classList.toggle('pick', on);
+    pieces[i].classList.toggle('on', on);
+    modules[i].classList.toggle('on', on);
+  };
+  el.addEventListener('mouseenter', mark(true));
+  el.addEventListener('mouseleave', mark(false));
+}));
 
 // Entradas: cada bloque aparece una vez
 const seen = new IntersectionObserver(entries => {
@@ -22,7 +33,7 @@ const seen = new IntersectionObserver(entries => {
     seen.unobserve(e.target);
   });
 }, { rootMargin: '0px 0px -10% 0px' });
-$$('[data-reveal], [data-bars], [data-scores], [data-phones], [data-tiles]').forEach(el => seen.observe(el));
+$$('[data-reveal], [data-bars], [data-scores], [data-rosette]').forEach(el => seen.observe(el));
 
 // La cabecera se aparta al bajar y vuelve al subir
 const top_ = $('[data-top]');

@@ -5,5 +5,5 @@ Mi web personal: HTML, CSS y JavaScript, sin compilación ni dependencias. GitHu
 - `index.html`: textos y proyectos
 - `styles.css`: diseño (los colores están al principio)
 - `main.js`: entradas, saludo por idioma y copiar correo
-- `geometria.js`: fondo de geometría nazarí y circuitos (las secciones y sus motivos están en `PLACES`)
-- `assets/`: imágenes y tipografía Figtree (licencia OFL)
+- `geometria.js`: fondo de geometría nazarí que se transforma con el scroll (las secciones y sus motivos están en `PLACES`)
+- `assets/`: imagen para compartir, icono y tipografía Figtree (licencia OFL)
