@@ -17,10 +17,13 @@
 <link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.add('js')</script>
+<script src="geometria.js" defer></script>
 <script src="main.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
+
+<canvas class="field" data-field aria-hidden="true"></canvas>
 
 <header class="top" data-top>
   <a class="top-name" href="#inicio">Yusuf Coletti</a>
@@ -35,7 +38,6 @@
 <main id="contenido">
 
 <section class="hero" id="inicio">
-  <canvas class="stars" data-stars aria-hidden="true"></canvas>
   <div class="hero-text">
     <h1><span class="line"><span>Yusuf</span></span> <span class="line"><span>Coletti</span></span></h1>
     <p class="lead">Consultor informático. Implanto sistemas de gestión y automatizo procesos para empresas.</p>
@@ -46,7 +48,7 @@
   </div>
 </section>
 
-<section class="wrap about tiled" id="sobre-mi">
+<section class="wrap about" id="sobre-mi">
   <h2 class="sr">Sobre mí</h2>
   <p class="statement" data-reveal>Estudio informática y empresa a la vez, y trabajo en las dos cosas.</p>
   <div class="about-text" data-reveal>
@@ -60,7 +62,7 @@
   </dl>
 </section>
 
-<section class="wrap projects tiled" id="proyectos">
+<section class="wrap projects" id="proyectos">
   <h2 data-reveal>Proyectos</h2>
   <article class="feature">
     <div class="phones" data-phones>
@@ -135,7 +137,7 @@
   </ul>
 </section>
 
-<section class="wrap systems tiled" id="sistemas">
+<section class="wrap systems" id="sistemas">
   <div class="systems-head" data-reveal>
     <h2>Todo en un mismo sistema</h2>
     <p>Trabajo con Odoo: módulos de gestión y aplicaciones a medida.</p>
@@ -152,7 +154,7 @@
   </ul>
 </section>
 
-<section class="wrap split tiled" id="experiencia">
+<section class="wrap split" id="experiencia">
   <h2 data-reveal>Experiencia</h2>
   <div class="roles">
     <article data-reveal>
@@ -178,7 +180,7 @@
   </div>
 </section>
 
-<section class="study tiled" id="formacion">
+<section class="study" id="formacion">
   <div class="wrap">
     <h2 class="study-title" data-reveal>16 asignaturas superadas en un solo curso, mientras trabajaba.</h2>
     <div class="bars" data-bars aria-hidden="true"></div>
@@ -200,7 +202,7 @@
   </div>
 </section>
 
-<section class="wrap split tiled" id="herramientas">
+<section class="wrap split" id="herramientas">
   <h2 data-reveal>Herramientas</h2>
   <dl class="tools">
     <div data-reveal><dt>Programación</dt><dd>Python, Java, C, C++ y CLIPS. Programación orientada a objetos, estructuras de datos y algoritmos</dd></div>
@@ -211,7 +213,7 @@
   </dl>
 </section>
 
-<section class="wrap split tiled" id="forma-de-trabajar">
+<section class="wrap split" id="forma-de-trabajar">
   <div data-reveal>
     <h2>Forma de trabajar</h2>
     <p class="note">Evaluación de Kodo People, sobre 100. Destaca mi eficiencia social, diligencia, pensamiento analítico y cooperatividad.</p>
@@ -226,7 +228,7 @@
   </dl>
 </section>
 
-<section class="langs tiled" id="idiomas" data-langs>
+<section class="langs" id="idiomas" data-langs>
   <div class="wrap">
     <h2 class="sr">Idiomas</h2>
     <p class="hello" aria-live="polite"><span data-hello lang="es">Hola, soy Yusuf.</span></p>
@@ -244,6 +246,7 @@
 </main>
 
 <footer class="contact" id="contacto">
+  <canvas class="field-dark" data-field-dark aria-hidden="true"></canvas>
   <div class="wrap">
     <h2 data-reveal>¿Hablamos?</h2>
     <p data-reveal>Estoy abierto a nuevas oportunidades y a colaborar en proyectos de tecnología, datos e inteligencia artificial.</p>
