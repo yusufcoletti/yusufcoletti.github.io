@@ -65,6 +65,9 @@
     ['#sistemas', 'seis'], ['#experiencia', 'pajarita'], ['#formacion', 'flor'], ['#herramientas', 'rayos'],
     ['#forma-de-trabajar', 'lucero'], ['#contacto', 'dieciseis'],
   ].map(([place, motif]) => ({ el: document.querySelector(place), motif: MOTIFS[motif] }));
+  // En las demás páginas, cada bloque dice qué figura lleva
+  if (!PLACES[0].el) PLACES.splice(0, PLACES.length,
+    ...[...document.querySelectorAll('[data-motif]')].map(el => ({ el, motif: MOTIFS[el.dataset.motif] })));
 
   // Para pasar de una figura a otra se miden las dos en las mismas direcciones
   const steps = PLACES.slice(1).map(({ motif: b }, i) => {
@@ -129,6 +132,7 @@
     pen.fillStyle = shade;
     pen.fill(path);
     // en el pie sigue la misma trama, en claro sobre oscuro
+    if (!dark) return;
     const top = dark.getBoundingClientRect().top;
     if (top < innerHeight) {
       const [ink] = fit(dark);
@@ -152,5 +156,5 @@
   addEventListener('scroll', ask, { passive: true });
   still.addEventListener('change', ask);
   const size = new ResizeObserver(ask);
-  [page, dark, document.body].forEach(el => size.observe(el));
+  [page, dark, document.body].filter(Boolean).forEach(el => size.observe(el));
 }

@@ -199,6 +199,30 @@ h1{font-size:calc(clamp(72px,min(12.4vw,21.5svh),230px)*var(--fit,1));line-heigh
 .courses>div{display:flex;justify-content:space-between;gap:24px;padding-block:13px;border-top:1px solid var(--line)}
 .courses dd{color:var(--soft);text-align:end}
 
+/* Guías de estudio */
+.guides{display:grid;grid-template-columns:5fr 5fr auto;gap:16px 32px;align-items:center;padding:clamp(24px,2.6vw,40px) var(--pad);background:var(--clay);color:#fff;text-decoration:none}
+.guides h2{font-size:clamp(28px,2.8vw,42px)}
+.guides:hover .btn{background:var(--sand)}
+.guide-page{padding-top:clamp(80px,7vw,104px)}
+.guide-head{padding:var(--pad);margin-bottom:clamp(20px,2.4vw,36px);background:var(--deep);color:#fff}
+.guide-page h1{font-size:clamp(44px,7vw,112px);letter-spacing:-.035em}
+.guide-page .lead{max-width:27em;color:#ecd6c9}
+.guide{display:grid;grid-template-columns:7fr 5fr;overflow:hidden;text-decoration:none}
+.guide .shot{aspect-ratio:auto;min-height:clamp(260px,33vw,500px);background:var(--sand);position:relative}
+.guide .shot img{position:absolute;top:9%;inset-inline-start:7%;width:100%;max-width:none;margin:0;border-radius:10px 0 0 0}
+[dir=rtl] .guide .shot img{border-radius:0 10px 0 0}
+.guide:hover .shot img{transform:translateY(-8px)}
+.guide.clay .shot{background:var(--clay)}
+.guide-text{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(24px,3vw,48px)}
+.guide-text h2{font-size:clamp(28px,3vw,46px);margin-top:8px}
+.guide-text ul{width:100%;margin-block:22px 28px}
+.guide-text li{padding-block:11px;border-top:1px solid var(--line);line-height:1.4}
+.guide-text .btn{margin-top:auto}
+.guide:hover .btn{background:var(--clay)}
+.guide-foot{padding-block:clamp(36px,4vw,56px);background:var(--deep);color:#ecd6c9}
+.guide-foot .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+.guide-foot a{color:#fff}
+
 /* Herramientas y evaluación */
 .tools>div{display:grid;grid-template-columns:2fr 5fr;gap:4px 24px;padding-block:20px;border-bottom:1px solid #cdb09c}
 .tools>div:first-child{padding-top:8px}
@@ -269,10 +293,12 @@ main,footer .wrap,.top nav{transition:opacity .22s}
   .sides>p strong{padding-bottom:0}
   .sides>p span{padding-top:8px}
   .spec>div{grid-template-columns:1fr;gap:0}
-  .project-list,.roles,.feature-text,.split,.study-grid,.contact .wrap{grid-template-columns:1fr}
+  .project-list,.roles,.guides,.guide,.feature-text,.split,.study-grid,.contact .wrap{grid-template-columns:1fr}
   .split>h2,.split>div:first-child{position:static}
   .roles article{padding-inline-end:0}
   .roles article+article{padding-inline:0;border:0;margin-top:44px}
+  .guides .btn{justify-self:start}
+  .guide .shot{min-height:0;aspect-ratio:16/10}
   .scores{grid-template-columns:1fr 1fr}
   .modules>div{display:block}
   .modules dd{text-align:start;margin-top:2px}
