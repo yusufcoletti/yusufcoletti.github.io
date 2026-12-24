@@ -57,9 +57,7 @@ h1{font-size:calc(clamp(72px,min(12.4vw,21.5svh),230px)*var(--fit,1));line-heigh
 [lang=ar] .line{padding-top:.14em;margin-top:-.14em}
 .line{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
 .line>span{display:block}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 32px;margin-top:clamp(44px,5vw,76px);padding-top:22px;border-top:1px solid var(--line)}
-.facts dt,.spec dt{color:var(--soft)}
-.facts dd{margin-top:4px;line-height:1.4}
+.spec dt{color:var(--soft)}
 .lead{font-size:clamp(18px,1.6vw,24px);line-height:1.4;max-width:23em;margin-top:clamp(24px,3.4vh,40px)}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px;white-space:nowrap;margin-top:clamp(24px,3.6vh,40px)}
 .link{text-decoration:none}
@@ -98,12 +96,22 @@ h1{font-size:calc(clamp(72px,min(12.4vw,21.5svh),230px)*var(--fit,1));line-heigh
 @keyframes term-in{from{opacity:0}}
 
 /* Sobre mí */
-.about{padding-top:var(--gap)}
-.statement{font-size:clamp(36px,5.6vw,92px);font-weight:560;letter-spacing:-.035em;line-height:1.04;max-width:14em;text-wrap:balance}
-.about-text{display:grid;grid-template-columns:1fr 1fr;gap:16px 32px;width:calc(7/12*100% - 13px);margin-block:clamp(32px,4vw,60px) 0;margin-inline:auto 0}
+.about{padding-top:clamp(56px,6vw,96px)}
+.about h2{max-width:17em}
+.sides{display:grid;grid-template-columns:1fr 1fr;margin-top:clamp(28px,3vw,48px);border-radius:10px;overflow:hidden;color:#fff}
+.sides article{padding:clamp(24px,3vw,48px);background:var(--deep)}
+.sides article:first-child{background:var(--brick)}
+.sides h3{font-size:clamp(28px,2.8vw,42px)}
+.sides dl{margin-top:clamp(20px,2.2vw,34px)}
+.sides dl>div{display:grid;grid-template-columns:7em 1fr;gap:16px;padding-block:14px;border-top:1px solid #ffffff2e}
+.sides dt{color:#f0cdbb}
+.sides dd{margin:0;line-height:1.4}
+.sides>p{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:baseline;max-width:none;margin:0;color:var(--ink);background:var(--sand);line-height:1.4}
+.sides>p>*{padding:clamp(20px,2.2vw,34px) clamp(24px,3vw,48px)}
+.sides>p strong{font-size:clamp(22px,2vw,30px);font-weight:560;letter-spacing:-.02em;line-height:1.1}
 
 /* Proyectos */
-.projects{padding-block:var(--gap)}
+.projects{padding-block:clamp(72px,8vw,128px) var(--gap)}
 .project-list{margin-top:clamp(40px,4.4vw,64px);border-top:1px solid var(--line)}
 .project-list li{border-bottom:1px solid var(--line)}
 .project{display:grid;grid-template-columns:5fr 7fr;gap:12px 32px;padding-block:clamp(26px,3vw,44px);text-decoration:none}
@@ -219,8 +227,8 @@ h1{font-size:calc(clamp(72px,min(12.4vw,21.5svh),230px)*var(--fit,1));line-heigh
 main,footer .wrap,.top nav{transition:opacity .22s}
 .swap main,.swap footer .wrap,.swap .top nav{opacity:0}
 [dir=rtl] .scores>div::after{transform-origin:right}
-[lang=ar] :is(h2,h3,h4,p,dt,dd,li,a,button,.study-title,.statement){letter-spacing:0}
-[lang=ar] :is(h2,h3,.statement,.study-title,.modules dt){line-height:1.35}
+[lang=ar] :is(h2,h3,h4,p,dt,dd,li,a,button,.study-title,strong){letter-spacing:0}
+[lang=ar] :is(h2,h3,.study-title,.modules dt){line-height:1.35}
 
 /* Entradas */
 .js [data-reveal]{opacity:0;transform:translateY(16px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0ms)}
@@ -238,12 +246,10 @@ main,footer .wrap,.top nav{transition:opacity .22s}
 @keyframes fade{from{opacity:0;transform:translateY(16px)}}
 
 @media (max-width:760px){
-  .facts{gap:0}
-  .facts>div{display:grid;grid-template-columns:6.4em 1fr;gap:12px;padding-block:12px;border-top:1px solid var(--line)}
-  .facts{padding-top:0;border:0}
-  .facts,.details,.about-text{grid-template-columns:1fr}
-  .facts dd{margin:0}
-  .about-text{width:auto}
+  .details,.sides,.sides>p{grid-template-columns:1fr}
+  .sides dl>div{grid-template-columns:1fr;gap:2px}
+  .sides>p strong{padding-bottom:0}
+  .sides>p span{padding-top:8px}
   .spec>div{grid-template-columns:1fr;gap:0}
   .project,.feature-text,.split,.study-grid,.contact .wrap{grid-template-columns:1fr}
   .split>h2,.split>div:first-child{position:static}
