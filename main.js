@@ -24,10 +24,14 @@ $$('[data-reveal], [data-bars], [data-scores]').forEach(el => seen.observe(el));
 
 // La cabecera se aparta al bajar y vuelve al subir
 const top_ = $('[data-top]');
+const arches = $$('[data-depth]');
 let last = scrollY, queued = false;
 function onScroll() {
   queued = false;
   const y = scrollY;
+  // al bajar se avanza por la galería: los arcos cercanos se abren antes
+  const walk = reduce.matches ? 0 : clamp(y / innerHeight);
+  arches.forEach(arch => arch.style.setProperty('--z', 1 + walk * 1.5 / arch.dataset.depth ** .7));
   top_.classList.toggle('solid', y > $('.hero').offsetHeight - 64);
   if (Math.abs(y - last) > 6) {
     top_.classList.toggle('away', y > last && y > 120);
