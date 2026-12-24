@@ -22,12 +22,23 @@ const seen = new IntersectionObserver(entries => {
 }, { rootMargin: '0px 0px -10% 0px' });
 $$('[data-reveal], [data-bars], [data-scores], [data-phones]').forEach(el => seen.observe(el));
 
+// Navaja: el scroll de la página recorre las publicaciones y los pasos de la cita
+const phones = $('[data-phones]'), feed = $('[data-feed]'), steps = $('[data-steps]');
+function movePhones() {
+  const { top, bottom, height } = phones.getBoundingClientRect();
+  if (bottom < 0 || top > innerHeight) return;
+  const p = reduce.matches ? 0 : clamp((innerHeight * .75 - top) / (innerHeight * .55 + height * .6));
+  feed.style.setProperty('--p', p.toFixed(4));
+  steps.dataset.step = reduce.matches ? 1 : Math.min(2, Math.floor(p * 3));
+}
+
 // La cabecera se aparta al bajar y vuelve al subir
 const top_ = $('[data-top]');
 let last = scrollY, queued = false;
 function onScroll() {
   queued = false;
   const y = scrollY;
+  movePhones();
   top_.classList.toggle('solid', y > $('.hero').offsetHeight - 64);
   if (Math.abs(y - last) > 6) {
     top_.classList.toggle('away', y > last && y > 120);

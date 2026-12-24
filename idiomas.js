@@ -185,8 +185,15 @@ const TEXTS = {
 
   // Contacto
   'Navaja: elegir servicio al pedir cita': ['Navaja: scelta del servizio alla prenotazione', 'Navaja: choosing a service when booking', 'Navaja : choix du service à la réservation', 'Navaja: Auswahl der Leistung bei der Buchung', 'Navaja: اختيار الخدمة عند الحجز'],
-  'Navaja: perfil de un profesional con sus trabajos': ['Navaja: profilo di un professionista con i suoi lavori', 'Navaja: a professional’s profile with their work', 'Navaja : profil d’un professionnel avec ses réalisations', 'Navaja: Profil mit eigenen Arbeiten', 'Navaja: ملف مهني مع أعماله'],
-  'Navaja: agenda del día de un profesional': ['Navaja: agenda del giorno di un professionista', 'Navaja: a professional’s daily schedule', 'Navaja : agenda du jour d’un professionnel', 'Navaja: Tagesplan', 'Navaja: جدول اليوم لأحد المهنيين'],
+  'Navaja: publicaciones de un barbero en la página de inicio': ['Navaja: post di un barbiere nella pagina iniziale', 'Navaja: a barber’s posts on the home feed', 'Navaja : publications d’un barbier sur la page d’accueil', 'Navaja: Beiträge eines Barbiers auf der Startseite', 'Navaja: منشورات حلاق في الصفحة الرئيسية'],
+  'Navaja: perfil de un barbero con sus trabajos': ['Navaja: profilo di un barbiere con i suoi lavori', 'Navaja: a barber’s profile with their work', 'Navaja : profil d’un barbier avec ses réalisations', 'Navaja: Profil eines Barbiers mit Arbeiten', 'Navaja: ملف حلاق مع أعماله'],
+  'Navaja: elegir día y hora': ['Navaja: scelta di giorno e ora', 'Navaja: choosing a day and time', 'Navaja : choix du jour et de l’heure', 'Navaja: Auswahl von Tag und Uhrzeit', 'Navaja: اختيار اليوم والساعة'],
+  'Navaja: confirmar la cita': ['Navaja: conferma dell’appuntamento', 'Navaja: confirming the appointment', 'Navaja : confirmation du rendez-vous', 'Navaja: Termin bestätigen', 'Navaja: تأكيد الموعد'],
+  'Navaja: agenda del día de un barbero': ['Navaja: agenda del giorno di un barbiere', 'Navaja: a barber’s daily schedule', 'Navaja : agenda du jour d’un barbier', 'Navaja: Tagesplan eines Barbiers', 'Navaja: جدول يوم حلاق'],
+  'Inicio': ['Home', 'Home', 'Accueil', 'Startseite', 'الرئيسية'],
+  'Perfil': ['Profilo', 'Profile', 'Profil', 'Profil', 'الملف الشخصي'],
+  'Pedir cita': ['Prenotare', 'Booking', 'Prendre rendez-vous', 'Termin buchen', 'حجز موعد'],
+  'Agenda': ['Agenda', 'Schedule', 'Agenda', 'Kalender', 'جدول المواعيد'],
   'Formulario de contacto': ['Modulo di contatto', 'Contact form', 'Formulaire de contact', 'Kontaktformular', 'نموذج التواصل'],
   'Nombre': ['Nome', 'Name', 'Nom', 'Name', 'الاسم'],
   'Tu correo': ['La tua e-mail', 'Your email', 'Votre e-mail', 'Deine E-Mail', 'بريدك الإلكتروني'],
