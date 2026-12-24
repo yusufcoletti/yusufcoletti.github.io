@@ -42,21 +42,28 @@ function drawOrder() {
     tile.style.transform = t === 1 ? 'none' : `translate(${x * 100}%, ${y * 100}%) rotate(${r}deg) scale(${.8 + .2 * t})`;
     tile.style.setProperty('--on', inOut(clamp((p - .66) / .14)));
   });
+  order.style.setProperty('--mosaic', clamp((p - .76) / .16));
   order.style.setProperty('--a', 1 - clamp((p - .36) / .1));
   order.style.setProperty('--b', clamp((p - .5) / .12));
 }
 
-// Torre de la portada: placas apiladas que giran despacio.
+// Torre de la portada: placas con la estrella de ocho puntas de los mosaicos
+// nazaríes, del rojo de las murallas de la Alhambra al blanco del yeso.
 // Al mover el ratón cambia el giro y al bajar la página se van alineando.
 const tower = $('[data-tower]');
 const ctx = tower.getContext('2d');
-const PLATES = 27, SIDES = 120;
-const outline = Array.from({ length: SIDES }, (_, k) => {
-  const a = k / SIDES * Math.PI * 2, c = Math.cos(a), s = Math.sin(a);
-  const r = 1 / (Math.abs(c) ** 5 + Math.abs(s) ** 5) ** .2;   // cuadrado de esquinas redondas
-  const nx = Math.sign(c) * (Math.abs(c) * r) ** 4, nz = Math.sign(s) * (Math.abs(s) * r) ** 4, n = Math.hypot(nx, nz);
-  return [c * r, s * r, nx / n, nz / n];                       // punto y hacia dónde mira
+const PLATES = 27;
+const NOTCH = Math.SQRT1_2 / Math.cos(Math.PI / 8);      // dos cuadrados cruzados
+const outline = Array.from({ length: 16 }, (_, k) => {
+  const a = k * Math.PI / 8, r = k % 2 ? NOTCH : 1;
+  return [Math.cos(a) * r, Math.sin(a) * r];
 });
+// hacia dónde mira cada cara
+const faces = outline.map(([x, z], k) => {
+  const [x2, z2] = outline[(k + 1) % 16], len = Math.hypot(x2 - x, z2 - z);
+  return [(z2 - z) / len, (x - x2) / len];
+});
+const CLAY = [[92, 38, 26], [168, 80, 54], [214, 146, 114], [244, 232, 222]];
 let tw = 0, th = 0, aim = 0, lean = 0, frame = 0, born = 0, towerOn = false;
 
 function sizeTower() {
@@ -65,16 +72,19 @@ function sizeTower() {
   tower.width = tw * dpr; tower.height = th * dpr;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 }
-const grey = v => { const n = Math.round(v); return `rgb(${n},${n + 1},${n + 2})`; };
+function clay(f, light) {
+  const x = f * (CLAY.length - 1), i = Math.min(CLAY.length - 2, Math.floor(x));
+  return `rgb(${CLAY[i].map((v, n) => Math.round((v + (CLAY[i + 1][n] - v) * (x - i)) * light ** [.7, 1.05, 1.25][n]))})`;
+}
 
 function drawTower(time) {
   const still = reduce.matches;
   const age = still ? 9 : (time - born) / 1000;
   const scrolled = still ? 0 : clamp(scrollY / (th * .8));
   lean += (aim - lean) * .05;
-  const twist = (1.55 + (still ? 0 : Math.sin(age * .28) * .3) + lean * .7) * (1 - inOut(scrolled));
+  const twist = (1.05 + (still ? 0 : Math.sin(age * .28) * .22) + lean * .6) * (1 - inOut(scrolled));
   const base = .5 + (still ? 0 : age * .05);
-  const size = Math.min(tw * .3, th * .28);
+  const size = Math.min(tw * .37, th * .345);
   const step = th * .76 / PLATES, thick = step * .62, tilt = .4;
   ctx.clearRect(0, 0, tw, th);
   for (let i = 0; i < PLATES; i++) {
@@ -88,30 +98,24 @@ function drawTower(time) {
     const x0 = tw * .54, y0 = th * 1.04 - i * step - fall * th * .3;
     const pts = outline.map(([x, z]) => [x0 + (x * cos - z * sin) * w, y0 + (x * sin + z * cos) * w * tilt]);
     ctx.globalAlpha = Math.min(1, (1 - drop) * 4);
-    const tone = 52 + 203 * f ** .8;           // de carbón abajo a blanco arriba
-    // canto visible, de derecha a izquierda, con la luz desde la izquierda
-    let right = 0;
-    pts.forEach((p, k) => { if (p[0] > pts[right][0]) right = k; });
-    const edge = [];
-    for (let n = 0; n < SIDES; n++) {
-      const k = (right + n) % SIDES;
-      if (n && pts[k][0] >= edge[edge.length - 1][0]) break;
-      edge.push([...pts[k], outline[k][2] * cos - outline[k][3] * sin]);
+    // cantos, de atrás adelante, con la luz desde la izquierda
+    const sides = [];
+    for (let k = 0; k < 16; k++) if (pts[(k + 1) % 16][0] < pts[k][0]) sides.push(k);
+    sides.sort((m, n) => pts[m][1] + pts[(m + 1) % 16][1] - pts[n][1] - pts[(n + 1) % 16][1]);
+    for (const k of sides) {
+      const p = pts[k], q = pts[(k + 1) % 16];
+      const nx = faces[k][0] * cos - faces[k][1] * sin;
+      ctx.fillStyle = clay(f, .76 - nx * .2);
+      ctx.beginPath();
+      ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]);
+      ctx.lineTo(q[0], q[1] + thick); ctx.lineTo(p[0], p[1] + thick);
+      ctx.closePath(); ctx.fill();
     }
-    const r = edge[0][0], l = edge[edge.length - 1][0];
-    const light = ctx.createLinearGradient(r, 0, l, 0);
-    edge.forEach(([x, , nx], n) => { if (n % 3 === 0) light.addColorStop((r - x) / (r - l), grey(tone * (.76 - nx * .2))); });
-    ctx.beginPath();
-    edge.forEach(([x, y], n) => n ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
-    edge.reverse().forEach(([x, y]) => ctx.lineTo(x, y + thick));
-    ctx.closePath();
-    ctx.fillStyle = light;
-    ctx.fill();
     // cara superior
     const top = new Path2D();
     pts.forEach((p, k) => k ? top.lineTo(...p) : top.moveTo(...p));
     top.closePath();
-    ctx.fillStyle = grey(tone);
+    ctx.fillStyle = clay(f, 1);
     ctx.fill(top);
     // sombra de la placa siguiente
     if (i < PLATES - 1) {
@@ -123,7 +127,7 @@ function drawTower(time) {
           const px = x0 + size * .035 + (x * c2 - z * s2) * w * grow, py = y0 - step * .1 + (x * s2 + z * c2) * w * tilt * grow;
           k ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
         });
-        ctx.fillStyle = `rgba(20,21,24,${dark})`;
+        ctx.fillStyle = `rgba(50,16,8,${dark})`;
         ctx.fill();
       }
       ctx.restore();
