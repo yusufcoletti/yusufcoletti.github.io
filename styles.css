@@ -95,20 +95,6 @@ h1{font-size:clamp(76px,11.6vw,196px);line-height:.92;letter-spacing:-.045em;mar
 .spec{margin-top:20px;display:grid;gap:8px;max-width:38em}
 .spec>div{display:grid;grid-template-columns:7em 1fr;gap:16px}
 
-/* Sistemas: una estrella de ocho piezas, una por módulo */
-.systems{display:grid;grid-template-columns:5fr 7fr;gap:40px 32px;align-items:center}
-.rosette{display:block;width:min(100%,520px);overflow:visible}
-.rosette path{fill:var(--clay);transition:fill .35s}
-.rosette path+path{fill:var(--brick)}
-.rosette.pick g:not(.on) path{fill:#e6c3b0}
-.rosette.pick g:not(.on) path+path{fill:#dcb29c}
-.systems p{max-width:26em;margin-top:18px}
-.modules{display:grid;grid-template-columns:1fr 1fr;column-gap:32px;margin-top:clamp(28px,3vw,48px)}
-.modules li{padding-block:clamp(12px,1.1vw,18px);border-top:1px solid var(--line);font-size:clamp(19px,1.7vw,27px);font-weight:520;letter-spacing:-.012em;line-height:1.2;transition:color .25s}
-.modules li.on{color:var(--clay)}
-.js .rosette{opacity:0;transform:rotate(-22.5deg) scale(.94);transition:opacity .9s var(--ease),transform 1.4s var(--ease)}
-.js .rosette.in{opacity:1;transform:none}
-
 /* Columnas de texto */
 .split{padding-block:var(--gap);display:grid;grid-template-columns:5fr 7fr;gap:40px 32px;align-items:start}
 .split+.split{padding-top:0}
@@ -120,6 +106,14 @@ h1{font-size:clamp(76px,11.6vw,196px);line-height:.92;letter-spacing:-.045em;mar
 .roles p{max-width:36em}
 .points{margin-top:18px;display:grid;gap:10px;max-width:36em}
 .points strong{font-weight:600}
+
+/* Sistemas */
+.systems{padding-top:0}
+.systems .note{max-width:20em}
+.modules>div{display:flex;justify-content:space-between;align-items:baseline;gap:4px 24px;padding-block:clamp(12px,1.15vw,18px);border-bottom:1px solid var(--line)}
+.modules>div:first-child{padding-top:0}
+.modules dt{font-size:clamp(27px,3.4vw,52px);font-weight:540;letter-spacing:-.028em;line-height:1.1;color:var(--brick)}
+.modules dd{color:var(--soft);text-align:right}
 
 /* Formación */
 .study{padding-block:var(--gap)}
@@ -199,14 +193,13 @@ h1{font-size:clamp(76px,11.6vw,196px);line-height:.92;letter-spacing:-.045em;mar
   .spec>div{grid-template-columns:1fr;gap:0}
   .project,.feature-text,.split,.study-grid{grid-template-columns:1fr}
   .split>h2,.split>div:first-child{position:static}
-  .systems{grid-template-columns:1fr}
-  .rosette{width:min(78vw,340px);margin-inline:auto}
-  .modules{column-gap:20px}
+  .modules>div{display:block}
+  .modules dd{text-align:left;margin-top:2px}
   .tools>div{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .js [data-reveal],.js .rosette{opacity:1;transform:none}
+  .js [data-reveal]{opacity:1;transform:none}
 }
 @media (max-width:350px){.top{font-size:14.5px}}
