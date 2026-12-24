@@ -28,6 +28,9 @@ const order = $('[data-order]');
 const tiles = $$('.tiles li', order);
 const wide = [[.12, -.1, -7], [.3, .2, 5], [-.22, -.16, 9], [-.1, .16, -5], [.28, .1, 6], [-.2, .34, -9], [.24, -.02, 4], [-.16, .3, -6]];
 const narrow = [[.06, -.3, -6], [-.1, .1, 5], [.14, .12, 7], [-.04, .3, -5], [.03, .3, -4], [-.12, .16, 6], [.12, .34, 5], [-.06, .42, -7]];
+const placeTiles = () => tiles.forEach(t => { t.style.setProperty('--x', `${-t.offsetLeft}px`); t.style.setProperty('--y', `${-t.offsetTop}px`); });
+placeTiles();
+addEventListener('resize', placeTiles);
 tiles.forEach(t => { const s = document.createElement('span'); s.append(...t.childNodes); t.append(s); });
 
 const inOut = t => t * t * (3 - 2 * t);
@@ -47,105 +50,120 @@ function drawOrder() {
   order.style.setProperty('--b', clamp((p - .5) / .12));
 }
 
-// Torre de la portada: placas con la estrella de ocho puntas de los mosaicos
-// nazaríes, del rojo de las murallas de la Alhambra al blanco del yeso.
-// Al mover el ratón cambia el giro y al bajar la página se van alineando.
-const tower = $('[data-tower]');
-const ctx = tower.getContext('2d');
-const PLATES = 27;
-const NOTCH = Math.SQRT1_2 / Math.cos(Math.PI / 8);      // dos cuadrados cruzados
-const outline = Array.from({ length: 16 }, (_, k) => {
-  const a = k * Math.PI / 8, r = k % 2 ? NOTCH : 1;
-  return [Math.cos(a) * r, Math.sin(a) * r];
-});
-// hacia dónde mira cada cara
-const faces = outline.map(([x, z], k) => {
-  const [x2, z2] = outline[(k + 1) % 16], len = Math.hypot(x2 - x, z2 - z);
-  return [(z2 - z) / len, (x - x2) / len];
-});
-const CLAY = [[92, 38, 26], [168, 80, 54], [214, 146, 114], [244, 232, 222]];
-let tw = 0, th = 0, aim = 0, lean = 0, frame = 0, born = 0, towerOn = false;
+// Fondo: lacerías nazaríes trazadas con el método clásico de polígonos en contacto.
+// Se parte de un mosaico de polígonos regulares y, desde el centro de cada lado,
+// salen dos líneas con el mismo ángulo hasta cruzarse con las de los lados vecinos.
+// Al bajar la página cambian el ángulo y el mosaico de partida.
+const lattice = $('[data-lattice]');
+const pen = lattice.getContext('2d');
+const R3 = Math.sqrt(3);
+// Cada polígono: lados, x, y, giro, y a cuántos lados llega cada línea
+const hexCell = (side, list) => {           // red hexagonal en una celda de L x L·√3
+  const L = side, cells = [[0, 0], [L, 0], [0, L * R3], [L, L * R3], [L / 2, L * R3 / 2]];
+  return { w: L, h: L * R3, polys: cells.flatMap(([x, y]) => list(L).map(([n, dx, dy, a, k]) => [n, x + dx, y + dy, a, k])) };
+};
+const mids = L => [0, 1, 2].map(i => [Math.cos(i * Math.PI / 3) * L / 2, Math.sin(i * Math.PI / 3) * L / 2, i * Math.PI / 3]);
+const thirds = L => [0, 1, 2, 3, 4, 5].map(i => { const a = Math.PI / 6 + i * Math.PI / 3; return [Math.cos(a) * L / R3, Math.sin(a) * L / R3, a + Math.PI]; });
+const TILINGS = [
+  // octógonos y cuadrados: estrellas de ocho
+  () => { const P = 1 + Math.SQRT2, c = [[0, 0], [P, 0], [0, P], [P, P]];
+    return { w: P, h: P, polys: [[4, P / 2, P / 2, Math.PI / 4, 1], ...c.map(([x, y]) => [8, x, y, 0, 3])] }; },
+  // dodecágonos, hexágonos y cuadrados: estrellas de doce y de seis
+  () => hexCell(3 + R3, L => [[12, 0, 0, 0, 4], ...mids(L).map(([x, y, a]) => [4, x, y, a, 1]), ...thirds(L).map(([x, y, a]) => [6, x, y, a, 2])]),
+  // hexágonos, cuadrados y triángulos: estrellas de seis
+  () => hexCell(1 + R3, L => [[6, 0, 0, 0, 2], ...mids(L).map(([x, y, a]) => [4, x, y, a, 1]), ...thirds(L).map(([x, y, a]) => [3, x, y, a + Math.PI / 3, 1])]),
+  // dodecágonos y triángulos: estrellas de doce
+  () => hexCell(2 + R3, L => [[12, 0, 0, 0, 4], ...thirds(L).map(([x, y, a]) => [3, x, y, a, 1])]),
+].map(make => make());
+const SIZE = [74, 47, 78, 62];                        // lado del polígono en píxeles
+const PLACE = [['.hero', 0], ['#proyectos', 1], ['#experiencia', 2], ['#formacion', 3], ['#herramientas', 1], ['#idiomas', 0]];
 
-function sizeTower() {
-  const dpr = Math.min(devicePixelRatio || 1, 2);
-  tw = tower.clientWidth; th = tower.clientHeight;
-  tower.width = tw * dpr; tower.height = th * dpr;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-}
-function clay(f, light) {
-  const x = f * (CLAY.length - 1), i = Math.min(CLAY.length - 2, Math.floor(x));
-  return `rgb(${CLAY[i].map((v, n) => Math.round((v + (CLAY[i + 1][n] - v) * (x - i)) * light ** [.7, 1.05, 1.25][n]))})`;
-}
-
-function drawTower(time) {
-  const still = reduce.matches;
-  const age = still ? 9 : (time - born) / 1000;
-  const scrolled = still ? 0 : clamp(scrollY / (th * .8));
-  lean += (aim - lean) * .05;
-  const twist = (1.05 + (still ? 0 : Math.sin(age * .28) * .22) + lean * .6) * (1 - inOut(scrolled));
-  const base = .5 + (still ? 0 : age * .05);
-  const size = Math.min(tw * .37, th * .345);
-  const step = th * .76 / PLATES, thick = step * .62, tilt = .4;
-  ctx.clearRect(0, 0, tw, th);
-  for (let i = 0; i < PLATES; i++) {
-    const f = i / (PLATES - 1);
-    const drop = 1 - Math.min(1, Math.max(0, (age - .1 - i * .028) / 1.1));
-    const fall = drop ** 4;                    // cada placa baja hasta su sitio
-    if (drop === 1) continue;
-    const a = base + twist * f * 1.6 + fall * .9;
-    const cos = Math.cos(a), sin = Math.sin(a);
-    const w = size * (1 - .2 * Math.sin(f * Math.PI));
-    const x0 = tw * .54, y0 = th * 1.04 - i * step - fall * th * .3;
-    const pts = outline.map(([x, z]) => [x0 + (x * cos - z * sin) * w, y0 + (x * sin + z * cos) * w * tilt]);
-    ctx.globalAlpha = Math.min(1, (1 - drop) * 4);
-    // cantos, de atrás adelante, con la luz desde la izquierda
-    const sides = [];
-    for (let k = 0; k < 16; k++) if (pts[(k + 1) % 16][0] < pts[k][0]) sides.push(k);
-    sides.sort((m, n) => pts[m][1] + pts[(m + 1) % 16][1] - pts[n][1] - pts[(n + 1) % 16][1]);
-    for (const k of sides) {
-      const p = pts[k], q = pts[(k + 1) % 16];
-      const nx = faces[k][0] * cos - faces[k][1] * sin;
-      ctx.fillStyle = clay(f, .76 - nx * .2);
-      ctx.beginPath();
-      ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]);
-      ctx.lineTo(q[0], q[1] + thick); ctx.lineTo(p[0], p[1] + thick);
-      ctx.closePath(); ctx.fill();
-    }
-    // cara superior
-    const top = new Path2D();
-    pts.forEach((p, k) => k ? top.lineTo(...p) : top.moveTo(...p));
-    top.closePath();
-    ctx.fillStyle = clay(f, 1);
-    ctx.fill(top);
-    // sombra de la placa siguiente
-    if (i < PLATES - 1) {
-      ctx.save(); ctx.clip(top);
-      const a2 = base + twist * (i + 1) / (PLATES - 1) * 1.6, c2 = Math.cos(a2), s2 = Math.sin(a2);
-      for (const [grow, dark] of [[1.1, .07], [1.05, .1], [1, .16]]) {
-        ctx.beginPath();
-        outline.forEach(([x, z], k) => {
-          const px = x0 + size * .035 + (x * c2 - z * s2) * w * grow, py = y0 - step * .1 + (x * s2 + z * c2) * w * tilt * grow;
-          k ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
-        });
-        ctx.fillStyle = `rgba(50,16,8,${dark})`;
-        ctx.fill();
+function strokes(tiling, angle) {
+  const path = new Path2D(), sin = Math.sin(angle), cos = Math.cos(angle);
+  for (const [n, x, y, turn, k] of tiling.polys) {
+    const inner = .5 / Math.tan(Math.PI / n);
+    const tan = Math.tan(k * Math.PI / n);
+    const reach = k * 2 === n ? inner / sin : inner * tan / (cos + sin * tan);
+    for (let i = 0; i < n; i++) {
+      const a = turn + i * 2 * Math.PI / n, c = Math.cos(a), s = Math.sin(a);
+      const at = (u, v) => [x + u * c - v * s, y + u * s + v * c];
+      for (const side of [1, -1]) {
+        path.moveTo(...at(inner, 0));
+        path.lineTo(...at(inner - reach * sin, side * reach * cos));
       }
-      ctx.restore();
     }
   }
-  ctx.globalAlpha = 1;
+  return path;
 }
-function runTower(time) {
-  if (!born) born = time;
-  drawTower(time);
-  frame = towerOn && !reduce.matches ? requestAnimationFrame(runTower) : 0;
+
+// Una celda que se repite: cinta de dos líneas finas
+function cell(index, angle) {
+  const t = TILINGS[index], dpr = Math.min(devicePixelRatio || 1, 2);
+  const px = SIZE[index] * (innerWidth > 760 ? 1 : .72);
+  const c = document.createElement('canvas');
+  c.width = Math.round(t.w * px * dpr); c.height = Math.round(t.h * px * dpr);
+  const g = c.getContext('2d');
+  g.scale(c.width / t.w, c.height / t.h);
+  const path = strokes(t, angle);
+  g.lineCap = 'round';
+  g.lineWidth = 5.4 / px; g.stroke(path);
+  g.globalCompositeOperation = 'destination-out';
+  g.lineWidth = 3.4 / px; g.stroke(path);
+  const p = pen.createPattern(c, 'repeat');
+  p.setTransform(new DOMMatrix().scale(1 / dpr));
+  return p;
 }
-new ResizeObserver(() => { sizeTower(); if (!frame && born) drawTower(performance.now()); }).observe(tower);
-new IntersectionObserver(([e]) => {
-  towerOn = e.isIntersecting;
-  if (towerOn && !frame) frame = requestAnimationFrame(runTower);
-}).observe(tower);
-addEventListener('pointermove', e => { if (e.pointerType === 'mouse') aim = e.clientX / innerWidth - .5; }, { passive: true });
+
+let latticeStart = 0, latticeFrame = 0, marks = [];
+function sizeLattice() {
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  lattice.width = innerWidth * dpr; lattice.height = lattice.clientHeight * dpr;
+  marks = PLACE.map(([s, i]) => [$(s).getBoundingClientRect().top + scrollY, i]);
+}
+function drawLattice(now) {
+  latticeFrame = 0;
+  if (!latticeStart) latticeStart = now;
+  const still = reduce.matches, dpr = Math.min(devicePixelRatio || 1, 2);
+  const W = lattice.width / dpr, H = lattice.height / dpr;
+  const age = still ? 9 : (now - latticeStart) / 1000;
+  const intro = 1 - (1 - clamp(age / 2.2)) ** 3;
+  const page = scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight);
+  // de los polígonos (ángulo pequeño) a la estrella; después, muy despacio
+  const degrees = 18 + 46 * intro + (still ? 0 : 7 * Math.sin(page * Math.PI * 5) + 2.5 * Math.sin(age * .25) * intro);
+  const angle = degrees * Math.PI / 180;
+  const hero = 1 - clamp(scrollY / (innerHeight * .8));
+  pen.setTransform(dpr, 0, 0, dpr, 0, 0);
+  pen.clearRect(0, 0, W, H);
+  // mosaico de la sección actual, fundido con el siguiente
+  const eye = scrollY + innerHeight * .5;
+  let n = 0;
+  while (n < marks.length - 1 && eye > marks[n + 1][0]) n++;
+  const next = marks[n + 1];
+  const mix = next ? inOut(clamp((eye - next[0]) / (innerHeight * .5) + 1)) : 0;
+  const level = ((W > 760 ? .12 : .09) + .12 * hero) * intro;
+  for (const [i, a] of [[marks[n][1], 1 - mix], ...(next && mix ? [[next[1], mix]] : [])]) {
+    if (a < .01) continue;
+    pen.globalAlpha = a * level;
+    pen.fillStyle = cell(i, angle);
+    pen.fillRect(0, 0, W, H);
+  }
+  // en la portada el trazado se aclara por detrás del texto
+  if (hero > 0) {
+    const fade = W > 760 ? pen.createLinearGradient(W * .3, H, W * .72, H * .55) : pen.createLinearGradient(0, H * .3, 0, H * .1);
+    fade.addColorStop(0, `rgba(0,0,0,${.62 * hero})`);
+    fade.addColorStop(1, 'rgba(0,0,0,0)');
+    pen.globalAlpha = 1;
+    pen.globalCompositeOperation = 'destination-out';
+    pen.fillStyle = fade;
+    pen.fillRect(0, 0, W, H);
+    pen.globalCompositeOperation = 'source-over';
+  }
+  if (!still && hero > 0) askLattice();
+}
+const askLattice = () => { if (!latticeFrame) latticeFrame = requestAnimationFrame(drawLattice); };
+new ResizeObserver(() => { sizeLattice(); askLattice(); }).observe(document.body);
+addEventListener('resize', () => { sizeLattice(); askLattice(); });
+addEventListener('scroll', askLattice, { passive: true });
 
 // La cabecera se aparta al bajar y vuelve al subir
 const top_ = $('[data-top]');
