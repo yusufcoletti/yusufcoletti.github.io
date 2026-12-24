@@ -1,0 +1,220 @@
+// Traducciones de la página. El español está en index.html; aquí, por cada texto:
+// italiano, inglés, francés, alemán y árabe. Lo que no aparece (nombres propios,
+// marcas y tecnologías) se queda igual en todos los idiomas.
+const LANGS = ['it', 'en', 'fr', 'de', 'ar'];
+const TEXTS = {
+  // Cabecera y portada
+  'Yusuf Coletti, consultor informático': ['Yusuf Coletti, consulente informatico', 'Yusuf Coletti, IT consultant', 'Yusuf Coletti, consultant informatique', 'Yusuf Coletti, IT-Berater', 'يوسف كوليتي، مستشار في تقنية المعلومات'],
+  'Saltar al contenido': ['Vai al contenuto', 'Skip to content', 'Aller au contenu', 'Zum Inhalt springen', 'انتقل إلى المحتوى'],
+  'Principal': ['Principale', 'Main', 'Principale', 'Hauptmenü', 'الرئيسية'],
+  'Proyectos': ['Progetti', 'Projects', 'Projets', 'Projekte', 'المشاريع'],
+  'Experiencia': ['Esperienza', 'Experience', 'Expérience', 'Erfahrung', 'الخبرة'],
+  'Formación': ['Formazione', 'Education', 'Formation', 'Ausbildung', 'التعليم'],
+  'Contacto': ['Contatti', 'Contact', 'Contact', 'Kontakt', 'التواصل'],
+  'Consultor informático. Implanto sistemas de gestión y automatizo procesos para empresas.': [
+    'Consulente informatico. Implemento sistemi gestionali e automatizzo processi per le aziende.',
+    'IT consultant. I set up management systems and automate processes for companies.',
+    'Consultant informatique. Je mets en place des systèmes de gestion et j’automatise des processus pour les entreprises.',
+    'IT-Berater. Ich führe Managementsysteme ein und automatisiere Prozesse für Unternehmen.',
+    'مستشار في تقنية المعلومات. أُنشئ أنظمة إدارة وأؤتمت العمليات للشركات.'],
+  'Contactar': ['Contattami', 'Get in touch', 'Me contacter', 'Kontakt', 'تواصل معي'],
+  'Ver proyectos': ['Vedi i progetti', 'See projects', 'Voir les projets', 'Projekte ansehen', 'عرض المشاريع'],
+  'Idiomas': ['Lingue', 'Languages', 'Langues', 'Sprachen', 'اللغات'],
+  'Elegir idioma de la página': ['Scegli la lingua della pagina', 'Choose the page language', 'Choisir la langue de la page', 'Sprache der Seite wählen', 'اختر لغة الصفحة'],
+  'Nativo': ['Madrelingua', 'Native', 'Langue maternelle', 'Muttersprache', 'لغة أم'],
+  'Básico': ['Base', 'Basic', 'Notions', 'Grundkenntnisse', 'أساسي'],
+
+  // Sobre mí
+  'Sobre mí': ['Chi sono', 'About me', 'À propos', 'Über mich', 'نبذة عني'],
+  'Estudio informática y empresa a la vez, y trabajo en las dos cosas.': [
+    'Studio informatica ed economia aziendale insieme, e lavoro in entrambi i campi.',
+    'I study computer science and business at the same time, and I work in both.',
+    'J’étudie l’informatique et la gestion en même temps, et je travaille dans les deux.',
+    'Ich studiere Informatik und BWL gleichzeitig und arbeite in beiden Bereichen.',
+    'أدرس المعلوماتية وإدارة الأعمال معًا، وأعمل في المجالين.'],
+  'Como consultor desarrollo e implanto soluciones digitales. Como administrador llevo el día a día de un negocio: equipo, clientes, proveedores, cuentas e inventario.': [
+    'Come consulente sviluppo e implemento soluzioni digitali. Come amministratore gestisco la quotidianità di un’attività: squadra, clienti, fornitori, conti e inventario.',
+    'As a consultant I build and roll out digital solutions. As a manager I run a business day to day: team, customers, suppliers, accounts and stock.',
+    'En tant que consultant, je développe et mets en place des solutions numériques. En tant que gérant, je m’occupe du quotidien d’un commerce : équipe, clients, fournisseurs, comptes et stocks.',
+    'Als Berater entwickle und implementiere ich digitale Lösungen. Als Geschäftsführer leite ich den Alltag eines Betriebs: Team, Kunden, Lieferanten, Finanzen und Lager.',
+    'كمستشار، أطوّر الحلول الرقمية وأطبّقها. وكمدير، أتولى التسيير اليومي لنشاط تجاري: الفريق والزبائن والموردون والحسابات والمخزون.'],
+  'Me interesa sobre todo la inteligencia artificial aplicada a la empresa y lo que puede hacer para optimizar y automatizar procesos.': [
+    'Mi interessa soprattutto l’intelligenza artificiale applicata all’azienda e ciò che può fare per ottimizzare e automatizzare i processi.',
+    'I’m most interested in artificial intelligence applied to business, and in what it can do to improve and automate processes.',
+    'Je m’intéresse surtout à l’intelligence artificielle appliquée à l’entreprise et à ce qu’elle peut apporter pour optimiser et automatiser les processus.',
+    'Mich interessiert vor allem künstliche Intelligenz in Unternehmen und was sie leisten kann, um Prozesse zu optimieren und zu automatisieren.',
+    'أهتم خصوصًا بالذكاء الاصطناعي المطبَّق في الشركات وبما يمكن أن يقدمه لتحسين العمليات وأتمتتها.'],
+  'Trabajo': ['Lavoro', 'Work', 'Travail', 'Arbeit', 'العمل'],
+  'Coletti Consulting y Natuhal S.L.': ['Coletti Consulting e Natuhal S.L.', 'Coletti Consulting and Natuhal S.L.', 'Coletti Consulting et Natuhal S.L.', 'Coletti Consulting und Natuhal S.L.', 'Coletti Consulting و Natuhal S.L.'],
+  'Estudios': ['Studi', 'Studies', 'Études', 'Studium', 'الدراسة'],
+  'Ingeniería Informática y ADE, Universidad de Granada': [
+    'Ingegneria informatica ed economia aziendale, Università di Granada',
+    'Computer Engineering and Business Administration, University of Granada',
+    'Ingénierie informatique et gestion des entreprises, Université de Grenade',
+    'Informatik und BWL, Universität Granada',
+    'هندسة المعلوماتية وإدارة الأعمال، جامعة غرناطة'],
+  'Especialidad': ['Specializzazione', 'Focus', 'Spécialité', 'Schwerpunkt', 'التخصص'],
+  'Inteligencia Artificial y Sistemas de Información': ['Intelligenza artificiale e sistemi informativi', 'Artificial Intelligence and Information Systems', 'Intelligence artificielle et systèmes d’information', 'Künstliche Intelligenz und Informationssysteme', 'الذكاء الاصطناعي ونظم المعلومات'],
+
+  // Proyectos
+  'Red social para profesionales que trabajan con cita, como barberos, tatuadores o entrenadores. Enseñan su trabajo, llevan su agenda y sus clientes reservan desde cualquier foto.': [
+    'Social network per professionisti che lavorano su appuntamento, come barbieri, tatuatori o allenatori. Mostrano il loro lavoro, gestiscono l’agenda e i clienti prenotano da qualsiasi foto.',
+    'A social network for professionals who work by appointment, such as barbers, tattoo artists or trainers. They show their work and manage their calendar, and clients book from any photo.',
+    'Réseau social pour les professionnels qui travaillent sur rendez-vous, comme les barbiers, les tatoueurs ou les coachs. Ils montrent leur travail, gèrent leur agenda et leurs clients réservent depuis n’importe quelle photo.',
+    'Soziales Netzwerk für alle, die mit Terminen arbeiten, etwa Barbiere, Tätowierer oder Trainer. Sie zeigen ihre Arbeit, führen ihren Kalender, und ihre Kunden buchen direkt über jedes Foto.',
+    'شبكة اجتماعية للمهنيين الذين يعملون بالمواعيد، مثل الحلاقين وفناني الوشم والمدربين. يعرضون أعمالهم وينظمون مواعيدهم، ويحجز زبائنهم من أي صورة.'],
+  'Proyecto propio, en desarrollo.': ['Progetto personale, in sviluppo.', 'My own project, in development.', 'Projet personnel, en développement.', 'Eigenes Projekt, in Entwicklung.', 'مشروع خاص، قيد التطوير.'],
+  'Para el profesional': ['Per il professionista', 'For the professional', 'Pour le professionnel', 'Für die Profis', 'للمهني'],
+  'Perfil con fotos, vídeos, servicios y precios': ['Profilo con foto, video, servizi e prezzi', 'Profile with photos, videos, services and prices', 'Profil avec photos, vidéos, services et tarifs', 'Profil mit Fotos, Videos, Leistungen und Preisen', 'ملف شخصي بالصور والفيديو والخدمات والأسعار'],
+  'Agenda semanal con el importe previsto': ['Agenda settimanale con l’incasso previsto', 'Weekly calendar with expected takings', 'Agenda hebdomadaire avec le montant prévu', 'Wochenkalender mit erwartetem Umsatz', 'جدول أسبوعي مع الدخل المتوقع'],
+  'Horario con turno partido y días libres': ['Orario con turni spezzati e giorni liberi', 'Opening hours with split shifts and days off', 'Horaires avec coupure et jours de repos', 'Arbeitszeiten mit geteilten Schichten und freien Tagen', 'أوقات عمل بفترتين وأيام عطلة'],
+  'Negocios con varios profesionales': ['Attività con più professionisti', 'Businesses with several professionals', 'Établissements avec plusieurs professionnels', 'Betriebe mit mehreren Fachleuten', 'محلات تضم عدة مهنيين'],
+  'Para el cliente': ['Per il cliente', 'For the client', 'Pour le client', 'Für die Kunden', 'للزبون'],
+  'Buscador y mapa por especialidad': ['Ricerca e mappa per specialità', 'Search and map by speciality', 'Recherche et carte par spécialité', 'Suche und Karte nach Fachgebiet', 'بحث وخريطة حسب التخصص'],
+  'Cita en tres pasos: servicio, hora y confirmar': ['Prenotazione in tre passi: servizio, ora e conferma', 'Booking in three steps: service, time and confirm', 'Rendez-vous en trois étapes : service, heure et confirmation', 'Termin in drei Schritten: Leistung, Uhrzeit, bestätigen', 'حجز في ثلاث خطوات: الخدمة والوقت والتأكيد'],
+  'Cambios y cancelaciones sin llamar': ['Modifiche e cancellazioni senza telefonare', 'Changes and cancellations without calling', 'Modifications et annulations sans appeler', 'Ändern und absagen ohne Anruf', 'تعديل وإلغاء دون اتصال'],
+  'Comentarios y mensajes privados': ['Commenti e messaggi privati', 'Comments and private messages', 'Commentaires et messages privés', 'Kommentare und private Nachrichten', 'تعليقات ورسائل خاصة'],
+  'Cómo está hecha': ['Com’è fatta', 'How it’s built', 'Comment c’est fait', 'Wie es gebaut ist', 'كيف بُنيت'],
+  'Web con React y Vite': ['Web con React e Vite', 'Web with React and Vite', 'Web avec React et Vite', 'Web mit React und Vite', 'موقع ويب باستخدام React و Vite'],
+  'App para iPhone y Android con Expo': ['App per iPhone e Android con Expo', 'iPhone and Android app with Expo', 'Application iPhone et Android avec Expo', 'App für iPhone und Android mit Expo', 'تطبيق لآيفون وأندرويد باستخدام Expo'],
+  'Base de datos, cuentas y archivos en Supabase': ['Database, account e file su Supabase', 'Database, accounts and files on Supabase', 'Base de données, comptes et fichiers sur Supabase', 'Datenbank, Konten und Dateien in Supabase', 'قاعدة البيانات والحسابات والملفات على Supabase'],
+  'Pruebas automáticas de la base de datos': ['Test automatici del database', 'Automated database tests', 'Tests automatiques de la base de données', 'Automatische Datenbanktests', 'اختبارات آلية لقاعدة البيانات'],
+  'Agenda digital accesible para el alumnado del CEE Fundación Purísima Concepción, en Granada. Cada estudiante sigue su día paso a paso con pictogramas, y sus profesionales ven el progreso en tiempo real.': [
+    'Agenda digitale accessibile per gli studenti della scuola di educazione speciale CEE Fundación Purísima Concepción, a Granada. Ognuno segue la giornata passo dopo passo con pittogrammi, e gli educatori vedono i progressi in tempo reale.',
+    'An accessible digital planner for students at CEE Fundación Purísima Concepción, a special education school in Granada. Each student follows their day step by step with pictograms, and staff see their progress in real time.',
+    'Agenda numérique accessible pour les élèves du CEE Fundación Purísima Concepción, une école d’éducation spécialisée à Grenade. Chaque élève suit sa journée pas à pas avec des pictogrammes, et l’équipe voit ses progrès en temps réel.',
+    'Barrierearmer digitaler Tagesplaner für die Förderschule CEE Fundación Purísima Concepción in Granada. Die Lernenden folgen ihrem Tag Schritt für Schritt mit Piktogrammen, und die Fachkräfte sehen den Fortschritt in Echtzeit.',
+    'مفكرة رقمية ميسّرة لطلاب مدرسة التربية الخاصة CEE Fundación Purísima Concepción في غرناطة. يتابع كل طالب يومه خطوة بخطوة بالرموز المصورة، ويرى المختصون تقدمه في الوقت الفعلي.'],
+  'Mi parte': ['Il mio contributo', 'My part', 'Ma contribution', 'Mein Beitrag', 'مساهمتي'],
+  'Panel de profesionales, agenda del estudiante, filtros y asistente para crear actividades': [
+    'Pannello degli educatori, agenda dello studente, filtri e procedura guidata per creare attività',
+    'Staff dashboard, student planner, filters and a wizard for creating activities',
+    'Tableau de bord de l’équipe, agenda de l’élève, filtres et assistant de création d’activités',
+    'Bereich für Fachkräfte, Tagesplaner, Filter und Assistent zum Erstellen von Aktivitäten',
+    'لوحة المختصين ومفكرة الطالب والمرشحات ومساعد لإنشاء الأنشطة'],
+  'Tecnología': ['Tecnologia', 'Technology', 'Technologie', 'Technik', 'التقنيات'],
+  'Next.js, React, TypeScript, Convex y Tailwind CSS': ['Next.js, React, TypeScript, Convex e Tailwind CSS', 'Next.js, React, TypeScript, Convex and Tailwind CSS', 'Next.js, React, TypeScript, Convex et Tailwind CSS', 'Next.js, React, TypeScript, Convex und Tailwind CSS', 'Next.js و React و TypeScript و Convex و Tailwind CSS'],
+  'Contexto': ['Contesto', 'Context', 'Contexte', 'Rahmen', 'السياق'],
+  'Proyecto en equipo, Universidad de Granada, 2026': ['Progetto di gruppo, Università di Granada, 2026', 'Team project, University of Granada, 2026', 'Projet en équipe, Université de Grenade, 2026', 'Teamprojekt, Universität Granada, 2026', 'مشروع جماعي، جامعة غرناطة، 2026'],
+  'Aplicación Android para un museo de aviación. Tiene catálogo, visita guiada, asistente, lectura de etiquetas NFC y realidad aumentada con puntos que explican cada parte del avión.': [
+    'App Android per un museo dell’aviazione. Ha catalogo, visita guidata, assistente, lettura di tag NFC e realtà aumentata con punti che spiegano ogni parte dell’aereo.',
+    'An Android app for an aviation museum. It has a catalogue, a guided tour, an assistant, NFC tag reading and augmented reality with points that explain each part of the aircraft.',
+    'Application Android pour un musée de l’aviation. Elle propose un catalogue, une visite guidée, un assistant, la lecture d’étiquettes NFC et la réalité augmentée avec des points qui expliquent chaque partie de l’avion.',
+    'Android-App für ein Luftfahrtmuseum. Mit Katalog, Führung, Assistent, NFC-Tags und Augmented Reality, in der Punkte jeden Teil des Flugzeugs erklären.',
+    'تطبيق أندرويد لمتحف طيران. يضم دليلًا وجولة إرشادية ومساعدًا وقراءة بطاقات NFC وواقعًا معززًا بنقاط تشرح كل جزء من الطائرة.'],
+  'Visor de aviones en 3D que se mueve con el giroscopio': ['Visualizzatore di aerei in 3D che si muove con il giroscopio', '3D aircraft viewer that moves with the gyroscope', 'Visionneuse d’avions en 3D qui bouge avec le gyroscope', '3D-Flugzeugansicht, die sich mit dem Gyroskop bewegt', 'عارض طائرات ثلاثي الأبعاد يتحرك مع الجيروسكوب'],
+  'Kotlin, Android y SceneView': ['Kotlin, Android e SceneView', 'Kotlin, Android and SceneView', 'Kotlin, Android et SceneView', 'Kotlin, Android und SceneView', 'Kotlin و Android و SceneView'],
+  'Proyecto en equipo, 2025 y 2026': ['Progetto di gruppo, 2025 e 2026', 'Team project, 2025 and 2026', 'Projet en équipe, 2025 et 2026', 'Teamprojekt, 2025 und 2026', 'مشروع جماعي، 2025 و2026'],
+
+  // Sistemas
+  'Todo en un mismo sistema': ['Tutto in un unico sistema', 'Everything in one system', 'Tout dans un même système', 'Alles in einem System', 'كل شيء في نظام واحد'],
+  'Trabajo con Odoo: módulos de gestión y aplicaciones a medida.': ['Lavoro con Odoo: moduli gestionali e applicazioni su misura.', 'I work with Odoo: management modules and custom apps.', 'Je travaille avec Odoo : modules de gestion et applications sur mesure.', 'Ich arbeite mit Odoo: Verwaltungsmodule und maßgeschneiderte Apps.', 'أعمل بنظام Odoo: وحدات إدارية وتطبيقات مخصصة.'],
+  'Clientes y oportunidades': ['Clienti e opportunità', 'Customers and leads', 'Clients et opportunités', 'Kunden und Verkaufschancen', 'الزبائن والفرص'],
+  'Punto de venta': ['Punto vendita', 'Point of sale', 'Point de vente', 'Kasse', 'نقطة البيع'],
+  'Cobro en tienda': ['Incasso in negozio', 'In-store payments', 'Encaissement en magasin', 'Bezahlen im Laden', 'الدفع في المتجر'],
+  'Tienda online': ['Negozio online', 'Online shop', 'Boutique en ligne', 'Onlineshop', 'المتجر الإلكتروني'],
+  'Catálogo y pedidos': ['Catalogo e ordini', 'Catalogue and orders', 'Catalogue et commandes', 'Katalog und Bestellungen', 'المنتجات والطلبات'],
+  'Inventario': ['Inventario', 'Inventory', 'Stocks', 'Lager', 'المخزون'],
+  'Existencias y almacén': ['Scorte e magazzino', 'Stock and warehouse', 'Quantités et entrepôt', 'Bestände und Lagerorte', 'الكميات والمستودع'],
+  'Compras': ['Acquisti', 'Purchasing', 'Achats', 'Einkauf', 'المشتريات'],
+  'Proveedores y reposición': ['Fornitori e riordino', 'Suppliers and restocking', 'Fournisseurs et réassort', 'Lieferanten und Nachschub', 'الموردون وإعادة التموين'],
+  'Facturación': ['Fatturazione', 'Invoicing', 'Facturation', 'Rechnungen', 'الفوترة'],
+  'Facturas y cobros': ['Fatture e incassi', 'Invoices and payments', 'Factures et paiements', 'Belege und Zahlungen', 'الفواتير والتحصيل'],
+  'Contabilidad': ['Contabilità', 'Accounting', 'Comptabilité', 'Buchhaltung', 'المحاسبة'],
+  'Cuentas e impuestos': ['Conti e imposte', 'Accounts and taxes', 'Comptes et impôts', 'Konten und Steuern', 'الحسابات والضرائب'],
+  'Apps a medida': ['App su misura', 'Custom apps', 'Applis sur mesure', 'Eigene Apps', 'تطبيقات مخصصة'],
+  'Lo que no viene de serie': ['Ciò che non c’è di serie', 'What doesn’t come as standard', 'Ce qui n’existe pas de série', 'Was es nicht fertig gibt', 'ما لا يتوفر جاهزًا'],
+
+  // Experiencia
+  'Consultor informático': ['Consulente informatico', 'IT consultant', 'Consultant informatique', 'IT-Berater', 'مستشار في تقنية المعلومات'],
+  'Coletti Consulting, desde enero de 2025': ['Coletti Consulting, da gennaio 2025', 'Coletti Consulting, since January 2025', 'Coletti Consulting, depuis janvier 2025', 'Coletti Consulting, seit Januar 2025', 'Coletti Consulting، منذ يناير 2025'],
+  'Desarrollo proyectos de consultoría informática, tecnológica y de transformación digital.': ['Sviluppo progetti di consulenza informatica, tecnologica e di trasformazione digitale.', 'I deliver IT, technology and digital transformation consulting projects.', 'Je mène des projets de conseil en informatique, en technologie et en transformation numérique.', 'Ich betreue Beratungsprojekte zu IT, Technologie und digitaler Transformation.', 'أنفّذ مشاريع استشارية في المعلوماتية والتقنية والتحول الرقمي.'],
+  'Energía.': ['Energia.', 'Energy.', 'Énergie.', 'Energie.', 'الطاقة.'],
+  'He colaborado con Ecolectiva y Eclimatica en autoconsumo colectivo.': ['Ho collaborato con Ecolectiva ed Eclimatica nell’autoconsumo collettivo.', 'I have worked with Ecolectiva and Eclimatica on shared solar self-consumption.', 'J’ai collaboré avec Ecolectiva et Eclimatica sur l’autoconsommation collective.', 'Ich habe mit Ecolectiva und Eclimatica an gemeinschaftlichem Eigenverbrauch gearbeitet.', 'تعاونت مع Ecolectiva و Eclimatica في الاستهلاك الذاتي الجماعي للطاقة.'],
+  'Análisis.': ['Analisi.', 'Analysis.', 'Analyse.', 'Analyse.', 'التحليل.'],
+  'Estudio la viabilidad de los proyectos y modelo y optimizo los procesos operativos y la gestión de usuarios.': ['Studio la fattibilità dei progetti e modello e ottimizzo i processi operativi e la gestione degli utenti.', 'I study whether projects are viable, and model and improve operations and user management.', 'J’étudie la viabilité des projets, et je modélise et optimise les processus opérationnels et la gestion des utilisateurs.', 'Ich prüfe die Machbarkeit von Projekten und modelliere und optimiere Betriebsabläufe und Nutzerverwaltung.', 'أدرس جدوى المشاريع وأنمذج العمليات التشغيلية وإدارة المستخدمين وأحسّنها.'],
+  'Automatización.': ['Automazione.', 'Automation.', 'Automatisation.', 'Automatisierung.', 'الأتمتة.'],
+  'Implanto soluciones ERP y CRM para que los proyectos energéticos sean más eficientes y sostenibles.': ['Implemento soluzioni ERP e CRM per rendere i progetti energetici più efficienti e sostenibili.', 'I set up ERP and CRM solutions that make energy projects more efficient and sustainable.', 'Je mets en place des solutions ERP et CRM pour rendre les projets énergétiques plus efficaces et durables.', 'Ich führe ERP- und CRM-Lösungen ein, damit Energieprojekte effizienter und nachhaltiger werden.', 'أطبّق حلول ERP و CRM لتصبح مشاريع الطاقة أكثر كفاءة واستدامة.'],
+  'Administrador': ['Amministratore', 'Manager', 'Gérant', 'Geschäftsführer', 'مدير'],
+  'Natuhal S.L., desde diciembre de 2024': ['Natuhal S.L., da dicembre 2024', 'Natuhal S.L., since December 2024', 'Natuhal S.L., depuis décembre 2024', 'Natuhal S.L., seit Dezember 2024', 'Natuhal S.L.، منذ ديسمبر 2024'],
+  'Llevo la gestión completa de un establecimiento especializado en productos alimentarios.': ['Mi occupo della gestione completa di un negozio specializzato in prodotti alimentari.', 'I run every aspect of a shop specialising in food products.', 'J’assure la gestion complète d’un établissement spécialisé dans les produits alimentaires.', 'Ich leite ein Fachgeschäft für Lebensmittel in allen Bereichen.', 'أتولى الإدارة الكاملة لمتجر متخصص في المنتجات الغذائية.'],
+  'Operativa.': ['Operatività.', 'Operations.', 'Opérations.', 'Betrieb.', 'التشغيل.'],
+  'Dirijo el día a día, coordino al equipo y trato directamente con los clientes.': ['Dirigo l’attività quotidiana, coordino la squadra e tratto direttamente con i clienti.', 'I run the day to day, coordinate the team and deal directly with customers.', 'Je dirige le quotidien, je coordonne l’équipe et je suis en contact direct avec les clients.', 'Ich leite das Tagesgeschäft, koordiniere das Team und habe direkten Kundenkontakt.', 'أدير العمل اليومي وأنسّق الفريق وأتعامل مباشرة مع الزبائن.'],
+  'Compras.': ['Acquisti.', 'Purchasing.', 'Achats.', 'Einkauf.', 'المشتريات.'],
+  'Negocio con los proveedores y optimizo los procesos comerciales.': ['Negozio con i fornitori e ottimizzo i processi commerciali.', 'I negotiate with suppliers and improve commercial processes.', 'Je négocie avec les fournisseurs et j’optimise les processus commerciaux.', 'Ich verhandle mit Lieferanten und optimiere die Geschäftsprozesse.', 'أتفاوض مع الموردين وأحسّن العمليات التجارية.'],
+  'Control.': ['Controllo.', 'Control.', 'Contrôle.', 'Kontrolle.', 'الرقابة.'],
+  'Superviso las finanzas y el inventario.': ['Controllo le finanze e l’inventario.', 'I oversee finances and stock.', 'Je supervise les finances et les stocks.', 'Ich überwache Finanzen und Lager.', 'أشرف على المالية والمخزون.'],
+
+  // Formación
+  '16 asignaturas superadas en un solo curso, mientras trabajaba.': ['16 esami superati in un solo anno accademico, mentre lavoravo.', '16 courses passed in a single academic year, while working.', '16 matières validées en une seule année, tout en travaillant.', '16 Fächer in einem einzigen Studienjahr bestanden, neben der Arbeit.', '16 مادة اجتزتها في سنة دراسية واحدة وأنا أعمل.'],
+  'Doble Grado en Ingeniería Informática y ADE': ['Doppia laurea in Ingegneria informatica ed Economia aziendale', 'Double degree in Computer Engineering and Business Administration', 'Double licence en ingénierie informatique et gestion des entreprises', 'Doppelstudium Informatik und BWL', 'إجازة مزدوجة في هندسة المعلوماتية وإدارة الأعمال'],
+  'Universidad de Granada, 2022–2027': ['Università di Granada, 2022–2027', 'University of Granada, 2022–2027', 'Université de Grenade, 2022–2027', 'Universität Granada, 2022–2027', 'جامعة غرناطة، 2022–2027'],
+  'Con dos menciones: Inteligencia Artificial y Sistemas de Información.': ['Con due indirizzi: Intelligenza artificiale e Sistemi informativi.', 'With two specialisations: Artificial Intelligence and Information Systems.', 'Avec deux spécialisations : intelligence artificielle et systèmes d’information.', 'Mit zwei Schwerpunkten: Künstliche Intelligenz und Informationssysteme.', 'بتخصصين: الذكاء الاصطناعي ونظم المعلومات.'],
+  'Ganador': ['Vincitore', 'Winner', 'Lauréat', 'Gewinner', 'فائز'],
+  'Python para principiantes': ['Python per principianti', 'Python for beginners', 'Python pour débutants', 'Python für Einsteiger', 'بايثون للمبتدئين'],
+  'Introducción al Desarrollo Web': ['Introduzione allo sviluppo web', 'Introduction to web development', 'Introduction au développement web', 'Einführung in die Webentwicklung', 'مقدمة في تطوير الويب'],
+  'C++ para principiantes': ['C++ per principianti', 'C++ for beginners', 'C++ pour débutants', 'C++ für Einsteiger', '‏C++ للمبتدئين'],
+  'Aprende C++': ['Impara il C++', 'Learn C++', 'Apprendre le C++', 'C++ lernen', 'تعلّم C++'],
+  'Introducción a Linux y Bash Scripting': ['Introduzione a Linux e Bash scripting', 'Introduction to Linux and Bash scripting', 'Introduction à Linux et aux scripts Bash', 'Einführung in Linux und Bash-Skripte', 'مقدمة في لينكس وبرمجة Bash'],
+
+  // Herramientas
+  'Herramientas': ['Strumenti', 'Tools', 'Outils', 'Werkzeuge', 'الأدوات'],
+  'Programación': ['Programmazione', 'Programming', 'Programmation', 'Programmierung', 'البرمجة'],
+  'Python, Java, C, C++ y CLIPS. Programación orientada a objetos, estructuras de datos y algoritmos': ['Python, Java, C, C++ e CLIPS. Programmazione a oggetti, strutture dati e algoritmi', 'Python, Java, C, C++ and CLIPS. Object-oriented programming, data structures and algorithms', 'Python, Java, C, C++ et CLIPS. Programmation orientée objet, structures de données et algorithmes', 'Python, Java, C, C++ und CLIPS. Objektorientierung, Datenstrukturen und Algorithmen', 'Python و Java و C و C++ و CLIPS. البرمجة كائنية التوجه وهياكل البيانات والخوارزميات'],
+  'Web': ['Web', 'Web', 'Web', 'Web', 'الويب'],
+  'JavaScript, PHP, Ruby, HTML y CSS': ['JavaScript, PHP, Ruby, HTML e CSS', 'JavaScript, PHP, Ruby, HTML and CSS', 'JavaScript, PHP, Ruby, HTML et CSS', 'JavaScript, PHP, Ruby, HTML und CSS', 'JavaScript و PHP و Ruby و HTML و CSS'],
+  'Gestión': ['Gestione', 'Management', 'Gestion', 'Verwaltung', 'الإدارة'],
+  'Odoo: CRM, punto de venta, tienda online, contabilidad, inventario, compras, facturación y aplicaciones a medida': ['Odoo: CRM, punto vendita, negozio online, contabilità, inventario, acquisti, fatturazione e applicazioni su misura', 'Odoo: CRM, point of sale, online shop, accounting, inventory, purchasing, invoicing and custom apps', 'Odoo : CRM, point de vente, boutique en ligne, comptabilité, stocks, achats, facturation et applications sur mesure', 'Odoo: CRM, Kasse, Onlineshop, Buchhaltung, Lager, Einkauf, Rechnungen und eigene Apps', 'Odoo: إدارة علاقات الزبائن ونقطة البيع والمتجر الإلكتروني والمحاسبة والمخزون والمشتريات والفوترة وتطبيقات مخصصة'],
+  'Inteligencia artificial': ['Intelligenza artificiale', 'Artificial intelligence', 'Intelligence artificielle', 'Künstliche Intelligenz', 'الذكاء الاصطناعي'],
+  'Modelos y herramientas para desarrollar más rápido, automatizar y analizar negocio': ['Modelli e strumenti per sviluppare più in fretta, automatizzare e analizzare il business', 'Models and tools to develop faster, automate and analyse business', 'Modèles et outils pour développer plus vite, automatiser et analyser l’activité', 'Modelle und Werkzeuge, um schneller zu entwickeln, zu automatisieren und Geschäftsdaten zu analysieren', 'نماذج وأدوات لتسريع التطوير والأتمتة وتحليل الأعمال'],
+  'Sistemas': ['Sistemi', 'Systems', 'Systèmes', 'Systeme', 'الأنظمة'],
+  'Linux, línea de comandos, Bash y redes': ['Linux, riga di comando, Bash e reti', 'Linux, command line, Bash and networks', 'Linux, ligne de commande, Bash et réseaux', 'Linux, Kommandozeile, Bash und Netzwerke', 'لينكس وسطر الأوامر و Bash والشبكات'],
+
+  // Forma de trabajar
+  'Forma de trabajar': ['Il mio modo di lavorare', 'How I work', 'Ma façon de travailler', 'So arbeite ich', 'أسلوبي في العمل'],
+  'Evaluación de Kodo People, sobre 100. Destaca mi eficiencia social, diligencia, pensamiento analítico y cooperatividad.': ['Valutazione di Kodo People, su 100. Spiccano efficienza sociale, diligenza, pensiero analitico e cooperazione.', 'Kodo People assessment, out of 100. My social efficiency, diligence, analytical thinking and cooperation stand out.', 'Évaluation de Kodo People, sur 100. Mes points forts : aisance sociale, assiduité, esprit d’analyse et coopération.', 'Bewertung von Kodo People, von 100. Besonders stark: soziale Effizienz, Sorgfalt, analytisches Denken und Kooperation.', 'تقييم Kodo People من 100. أبرز نقاطي: الكفاءة الاجتماعية والاجتهاد والتفكير التحليلي والتعاون.'],
+  'Compromiso': ['Impegno', 'Commitment', 'Engagement', 'Engagement', 'الالتزام'],
+  'Autonomía y proactividad': ['Autonomia e proattività', 'Autonomy and initiative', 'Autonomie et proactivité', 'Selbstständigkeit und Initiative', 'الاستقلالية والمبادرة'],
+  'Organización': ['Organizzazione', 'Organisation', 'Organisation', 'Organisation', 'التنظيم'],
+  'Creatividad': ['Creatività', 'Creativity', 'Créativité', 'Kreativität', 'الإبداع'],
+  'Pensamiento crítico': ['Pensiero critico', 'Critical thinking', 'Esprit critique', 'Kritisches Denken', 'التفكير النقدي'],
+  'Motivación intrínseca': ['Motivazione intrinseca', 'Intrinsic motivation', 'Motivation intrinsèque', 'Intrinsische Motivation', 'الدافع الذاتي'],
+
+  // Contacto
+  '¿Hablamos?': ['Ne parliamo?', 'Shall we talk?', 'On en parle ?', 'Sprechen wir?', 'هل نتحدث؟'],
+  'Estoy abierto a nuevas oportunidades y a colaborar en proyectos de tecnología, datos e inteligencia artificial.': ['Sono aperto a nuove opportunità e a collaborare a progetti di tecnologia, dati e intelligenza artificiale.', 'I’m open to new opportunities and to working together on technology, data and artificial intelligence projects.', 'Je suis ouvert à de nouvelles opportunités et à des collaborations sur des projets de technologie, de données et d’intelligence artificielle.', 'Ich bin offen für neue Möglichkeiten und für die Zusammenarbeit an Projekten rund um Technologie, Daten und künstliche Intelligenz.', 'أرحب بفرص جديدة وبالتعاون في مشاريع التقنية والبيانات والذكاء الاصطناعي.'],
+  'Copiar correo': ['Copia l’e-mail', 'Copy email', 'Copier l’e-mail', 'E-Mail kopieren', 'انسخ البريد'],
+  'Correo copiado': ['E-mail copiata', 'Email copied', 'E-mail copié', 'E-Mail kopiert', 'تم نسخ البريد'],
+  'No se ha podido copiar': ['Copia non riuscita', 'Couldn’t copy', 'Échec de la copie', 'Kopieren fehlgeschlagen', 'تعذر النسخ'],
+  'Ver mi GitHub': ['Vedi il mio GitHub', 'See my GitHub', 'Voir mon GitHub', 'Mein GitHub ansehen', 'حسابي على GitHub'],
+};
+
+let language = 'es';
+const translate = text => {
+  if (language === 'es') return text;
+  if (language === 'en' && /^\d+,\d$/.test(text)) return text.replace(',', '.');
+  return TEXTS[text]?.[LANGS.indexOf(language)] ?? text;
+};
+
+// Se recuerda el texto en español de cada trozo de la página
+const pieces = [];
+{
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const node = walker.currentNode, text = node.data.trim();
+    if (!text || node.parentElement.closest('script, [data-hello], [data-same]')) continue;
+    const [before, after] = node.data.split(text);
+    pieces.push([text, value => { node.data = before + value + after; }]);
+  }
+  document.querySelectorAll('[aria-label]').forEach(el =>
+    pieces.push([el.getAttribute('aria-label'), value => el.setAttribute('aria-label', value)]));
+  pieces.push([document.title, value => { document.title = value; }]);
+}
+
+function setLanguage(code) {
+  language = code;
+  document.documentElement.lang = code;
+  document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
+  pieces.forEach(([text, write]) => write(translate(text)));
+  try { localStorage.setItem('idioma', code); } catch {}
+}

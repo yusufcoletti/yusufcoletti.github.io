@@ -62,9 +62,9 @@
     rayos: { size: 160, hex: 1, ...outline(star(12, .52)) },
   };
   const PLACES = [
-    ['#inicio', 'ocho'], ['#sobre-mi', 'dieciseis'], ['#proyectos', 'lucero'], ['.details', 'cuatro'], ['.project-list', 'doce'],
+    ['#inicio', 'ocho'], ['#idiomas', 'dieciseis'], ['#sobre-mi', 'lucero'], ['#proyectos', 'cuatro'], ['.details', 'ocho'], ['.project-list', 'doce'],
     ['#sistemas', 'seis'], ['#experiencia', 'pajarita'], ['#formacion', 'flor'], ['#herramientas', 'rayos'],
-    ['#forma-de-trabajar', 'lucero'], ['#idiomas', 'ocho'], ['#contacto', 'dieciseis'],
+    ['#forma-de-trabajar', 'lucero'], ['#contacto', 'dieciseis'],
   ].map(([place, motif]) => ({ el: document.querySelector(place), motif: MOTIFS[motif] }));
 
   // Para pasar de una figura a otra se miden las dos en las mismas direcciones
@@ -123,7 +123,8 @@
     const [pen, W, H] = fit(page), path = weave(at, W, H);
     // en la portada la trama es más suave detrás del nombre
     const hero = 1 - clamp(scrollY / (innerHeight * .7)), wide = W > 760;
-    const shade = wide ? pen.createLinearGradient(W * .05, H, W * .75, H * .7) : pen.createLinearGradient(0, H * .75, 0, H * .1);
+    const from = document.documentElement.dir === 'rtl' ? x => W - x : x => x;
+    const shade = wide ? pen.createLinearGradient(from(W * .05), H, from(W * .75), H * .7) : pen.createLinearGradient(0, H * .75, 0, H * .1);
     shade.addColorStop(0, `rgb(201 138 88 / ${mix(.16, .07, hero)})`);
     shade.addColorStop(1, `rgb(201 138 88 / ${mix(.16, .27, hero)})`);
     pen.fillStyle = shade;

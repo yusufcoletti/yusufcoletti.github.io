@@ -44,20 +44,30 @@ addEventListener('resize', queue);
 reduce.addEventListener('change', queue);
 onScroll();
 
-// Saludo en cada idioma
+// Idioma: cambia toda la página y se recuerda para la próxima visita
 const hello = $('[data-hello]');
+const root = document.documentElement;
 let swap;
-$$('[data-lang]').forEach(button => button.addEventListener('click', () => {
+function speak(button) {
+  setLanguage(button.dataset.lang);
+  hello.textContent = button.dataset.text;
   $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b === button));
+}
+$$('[data-lang]').forEach(button => button.addEventListener('click', () => {
   clearTimeout(swap);
-  hello.classList.add('out');
+  root.classList.add('swap');
   swap = setTimeout(() => {
-    hello.textContent = button.dataset.text;
-    hello.lang = button.dataset.lang;
-    hello.dir = button.dataset.lang === 'ar' ? 'rtl' : 'ltr';
-    hello.classList.remove('out');
+    // los botones se quedan donde estaban aunque cambie el alto de lo de arriba
+    const before = button.getBoundingClientRect().top;
+    speak(button);
+    scrollBy({ top: button.getBoundingClientRect().top - before, behavior: 'instant' });
+    root.classList.remove('swap');
   }, reduce.matches ? 0 : 220);
 }));
+try {
+  const saved = $(`[data-lang="${localStorage.getItem('idioma')}"]`);
+  if (saved && saved.dataset.lang !== 'es') speak(saved);
+} catch {}
 
 // Copiar el correo
 const copy = $('[data-copy]');
@@ -66,10 +76,10 @@ let back;
 copy.addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText(copy.dataset.copy);
-    label.textContent = 'Correo copiado';
+    label.textContent = translate('Correo copiado');
   } catch {
-    label.textContent = 'No se ha podido copiar';
+    label.textContent = translate('No se ha podido copiar');
   }
   clearTimeout(back);
-  back = setTimeout(() => { label.textContent = 'Copiar correo'; }, 2400);
+  back = setTimeout(() => { label.textContent = translate('Copiar correo'); }, 2400);
 });

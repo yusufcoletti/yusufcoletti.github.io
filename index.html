@@ -17,6 +17,7 @@
 <link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.add('js')</script>
+<script src="idiomas.js" defer></script>
 <script src="geometria.js" defer></script>
 <script src="main.js" defer></script>
 </head>
@@ -57,6 +58,21 @@
     <div class="actions">
       <a class="btn" href="#contacto">Contactar</a>
       <a class="link" href="#proyectos">Ver proyectos</a>
+    </div>
+  </div>
+</section>
+
+<section class="langs" id="idiomas" data-langs>
+  <div class="wrap">
+    <h2 class="sr">Idiomas</h2>
+    <p class="hello" aria-live="polite"><span data-hello lang="es">Hola, soy Yusuf.</span></p>
+    <div class="lang-list" role="group" aria-label="Elegir idioma de la página">
+      <button type="button" aria-pressed="true" data-lang="es" data-text="Hola, soy Yusuf."><span data-same lang="es">Español</span> <small>Nativo</small></button>
+      <button type="button" aria-pressed="false" data-lang="it" data-text="Ciao, sono Yusuf."><span data-same lang="it">Italiano</span> <small>Nativo</small></button>
+      <button type="button" aria-pressed="false" data-lang="en" data-text="Hi, I’m Yusuf."><span data-same lang="en">English</span> <small>C1</small></button>
+      <button type="button" aria-pressed="false" data-lang="fr" data-text="Salut, moi c’est Yusuf."><span data-same lang="fr">Français</span> <small>Básico</small></button>
+      <button type="button" aria-pressed="false" data-lang="de" data-text="Hallo, ich bin Yusuf."><span data-same lang="de">Deutsch</span> <small>Básico</small></button>
+      <button type="button" aria-pressed="false" data-lang="ar" data-text="مرحبًا، أنا يوسف."><span data-same lang="ar">العربية</span> <small>Básico</small></button>
     </div>
   </div>
 </section>
@@ -234,21 +250,6 @@
     <div style="--v:.761"><dt>Pensamiento crítico</dt><dd>76,1</dd></div>
     <div style="--v:.744"><dt>Motivación intrínseca</dt><dd>74,4</dd></div>
   </dl>
-</section>
-
-<section class="langs" id="idiomas" data-langs>
-  <div class="wrap">
-    <h2 class="sr">Idiomas</h2>
-    <p class="hello" aria-live="polite"><span data-hello lang="es">Hola, soy Yusuf.</span></p>
-    <div class="lang-list" role="group" aria-label="Elegir idioma del saludo">
-      <button type="button" aria-pressed="true" data-lang="es" data-text="Hola, soy Yusuf.">Español <small>Nativo</small></button>
-      <button type="button" aria-pressed="false" data-lang="it" data-text="Ciao, sono Yusuf.">Italiano <small>Nativo</small></button>
-      <button type="button" aria-pressed="false" data-lang="en" data-text="Hi, I’m Yusuf.">Inglés <small>C1</small></button>
-      <button type="button" aria-pressed="false" data-lang="fr" data-text="Salut, moi c’est Yusuf.">Francés <small>Básico</small></button>
-      <button type="button" aria-pressed="false" data-lang="de" data-text="Hallo, ich bin Yusuf.">Alemán <small>Básico</small></button>
-      <button type="button" aria-pressed="false" data-lang="ar" data-text="مرحبًا، أنا يوسف.">Árabe <small>Básico</small></button>
-    </div>
-  </div>
 </section>
 
 </main>
