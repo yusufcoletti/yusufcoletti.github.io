@@ -20,7 +20,7 @@ const seen = new IntersectionObserver(entries => {
     seen.unobserve(e.target);
   });
 }, { rootMargin: '0px 0px -10% 0px' });
-$$('[data-reveal], [data-bars], [data-scores]').forEach(el => seen.observe(el));
+$$('[data-reveal], [data-bars], [data-scores], [data-phones]').forEach(el => seen.observe(el));
 
 // La cabecera se aparta al bajar y vuelve al subir
 const top_ = $('[data-top]');
@@ -66,17 +66,32 @@ try {
   if (saved && saved.dataset.lang !== 'es') speak(saved);
 } catch {}
 
-// Copiar el correo
-const copy = $('[data-copy]');
-const label = $('span', copy);
-let back;
-copy.addEventListener('click', async () => {
+// Formulario de contacto. FormSubmit reenvía cada mensaje a este buzón
+const MAILBOX = 'https://formsubmit.co/ajax/yusufcoletti@gmail.com';
+const form = $('[data-form]');
+const status = $('[data-status]');
+let state = '';
+const say = text => { state = text; status.textContent = translate(text); };
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  const data = Object.fromEntries(new FormData(form));
+  const send = $('button', form);
+  if (data._honey) return;
+  send.disabled = true;
+  say('Enviando…');
   try {
-    await navigator.clipboard.writeText(copy.dataset.copy);
-    label.textContent = translate('Correo copiado');
+    const reply = await fetch(MAILBOX, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ ...data, _subject: `Mensaje de ${data.name} desde tu web`, _template: 'box' }),
+    });
+    const result = await reply.json();
+    if (!reply.ok || String(result.success) !== 'true') throw new Error(result.message);
+    form.reset();
+    say('Mensaje enviado. Te respondo pronto.');
   } catch {
-    label.textContent = translate('No se ha podido copiar');
+    say('No se ha podido enviar. Prueba más tarde o escríbeme por LinkedIn.');
   }
-  clearTimeout(back);
-  back = setTimeout(() => { label.textContent = translate('Copiar correo'); }, 2400);
+  send.disabled = false;
 });
+document.addEventListener('idioma', () => { if (state) say(state); });

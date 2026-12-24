@@ -20,6 +20,9 @@ const TEXTS = {
   'Contactar': ['Contattami', 'Get in touch', 'Me contacter', 'Kontakt', 'تواصل معي'],
   'Ver proyectos': ['Vedi i progetti', 'See projects', 'Voir les projets', 'Projekte ansehen', 'عرض المشاريع'],
   'Idiomas': ['Lingue', 'Languages', 'Langues', 'Sprachen', 'اللغات'],
+  'Escribe un comando:': ['Scrivi un comando:', 'Type a command:', 'Tapez une commande :', 'Gib einen Befehl ein:', 'اكتب أمرًا:'],
+  'Ese comando no existe.': ['Questo comando non esiste.', 'That command does not exist.', 'Cette commande n’existe pas.', 'Diesen Befehl gibt es nicht.', 'هذا الأمر غير موجود.'],
+  'Abriendo mi currículum en otra pestaña.': ['Apro il mio curriculum in un’altra scheda.', 'Opening my CV in a new tab.', 'J’ouvre mon CV dans un nouvel onglet.', 'Mein Lebenslauf öffnet sich in einem neuen Tab.', 'أفتح سيرتي الذاتية في علامة تبويب جديدة.'],
   'Elegir idioma de la página': ['Scegli la lingua della pagina', 'Choose the page language', 'Choisir la langue de la page', 'Sprache der Seite wählen', 'اختر لغة الصفحة'],
   'Nativo': ['Madrelingua', 'Native', 'Langue maternelle', 'Muttersprache', 'لغة أم'],
   'Básico': ['Base', 'Basic', 'Notions', 'Grundkenntnisse', 'أساسي'],
@@ -181,12 +184,20 @@ const TEXTS = {
   'Motivación intrínseca': ['Motivazione intrinseca', 'Intrinsic motivation', 'Motivation intrinsèque', 'Intrinsische Motivation', 'الدافع الذاتي'],
 
   // Contacto
+  'Navaja: elegir servicio al pedir cita': ['Navaja: scelta del servizio alla prenotazione', 'Navaja: choosing a service when booking', 'Navaja : choix du service à la réservation', 'Navaja: Auswahl der Leistung bei der Buchung', 'Navaja: اختيار الخدمة عند الحجز'],
+  'Navaja: perfil de un profesional con sus trabajos': ['Navaja: profilo di un professionista con i suoi lavori', 'Navaja: a professional’s profile with their work', 'Navaja : profil d’un professionnel avec ses réalisations', 'Navaja: Profil mit eigenen Arbeiten', 'Navaja: ملف مهني مع أعماله'],
+  'Navaja: agenda del día de un profesional': ['Navaja: agenda del giorno di un professionista', 'Navaja: a professional’s daily schedule', 'Navaja : agenda du jour d’un professionnel', 'Navaja: Tagesplan', 'Navaja: جدول اليوم لأحد المهنيين'],
+  'Formulario de contacto': ['Modulo di contatto', 'Contact form', 'Formulaire de contact', 'Kontaktformular', 'نموذج التواصل'],
+  'Nombre': ['Nome', 'Name', 'Nom', 'Name', 'الاسم'],
+  'Tu correo': ['La tua e-mail', 'Your email', 'Votre e-mail', 'Deine E-Mail', 'بريدك الإلكتروني'],
+  'Mensaje': ['Messaggio', 'Message', 'Message', 'Nachricht', 'الرسالة'],
+  'Enviar mensaje': ['Invia messaggio', 'Send message', 'Envoyer', 'Nachricht senden', 'إرسال الرسالة'],
+  'Me llega por correo a través de FormSubmit.': ['Mi arriva per e-mail tramite FormSubmit.', 'It reaches me by email through FormSubmit.', 'Il m’arrive par e-mail via FormSubmit.', 'Kommt per E-Mail über FormSubmit bei mir an.', 'تصلني بالبريد عبر FormSubmit.'],
+  'Enviando…': ['Invio in corso…', 'Sending…', 'Envoi…', 'Wird gesendet…', 'جارٍ الإرسال…'],
+  'Mensaje enviado. Te respondo pronto.': ['Messaggio inviato. Ti rispondo presto.', 'Message sent. I’ll reply soon.', 'Message envoyé. Je vous réponds bientôt.', 'Nachricht gesendet. Ich melde mich bald.', 'تم إرسال الرسالة. سأرد قريبًا.'],
+  'No se ha podido enviar. Prueba más tarde o escríbeme por LinkedIn.': ['Invio non riuscito. Riprova più tardi o scrivimi su LinkedIn.', 'It couldn’t be sent. Try again later or message me on LinkedIn.', 'L’envoi a échoué. Réessayez plus tard ou écrivez-moi sur LinkedIn.', 'Senden fehlgeschlagen. Versuch es später oder schreib mir auf LinkedIn.', 'تعذر الإرسال. حاول لاحقًا أو راسلني عبر LinkedIn.'],
   '¿Hablamos?': ['Ne parliamo?', 'Shall we talk?', 'On en parle ?', 'Sprechen wir?', 'هل نتحدث؟'],
   'Estoy abierto a nuevas oportunidades y a colaborar en proyectos de tecnología, datos e inteligencia artificial.': ['Sono aperto a nuove opportunità e a collaborare a progetti di tecnologia, dati e intelligenza artificiale.', 'I’m open to new opportunities and to working together on technology, data and artificial intelligence projects.', 'Je suis ouvert à de nouvelles opportunités et à des collaborations sur des projets de technologie, de données et d’intelligence artificielle.', 'Ich bin offen für neue Möglichkeiten und für die Zusammenarbeit an Projekten rund um Technologie, Daten und künstliche Intelligenz.', 'أرحب بفرص جديدة وبالتعاون في مشاريع التقنية والبيانات والذكاء الاصطناعي.'],
-  'Copiar correo': ['Copia l’e-mail', 'Copy email', 'Copier l’e-mail', 'E-Mail kopieren', 'انسخ البريد'],
-  'Correo copiado': ['E-mail copiata', 'Email copied', 'E-mail copié', 'E-Mail kopiert', 'تم نسخ البريد'],
-  'No se ha podido copiar': ['Copia non riuscita', 'Couldn’t copy', 'Échec de la copie', 'Kopieren fehlgeschlagen', 'تعذر النسخ'],
-  'Ver mi GitHub': ['Vedi il mio GitHub', 'See my GitHub', 'Voir mon GitHub', 'Mein GitHub ansehen', 'حسابي على GitHub'],
 };
 
 let language = 'es';
@@ -208,6 +219,7 @@ const pieces = [];
   }
   document.querySelectorAll('[aria-label]').forEach(el =>
     pieces.push([el.getAttribute('aria-label'), value => el.setAttribute('aria-label', value)]));
+  document.querySelectorAll('img[alt]').forEach(img => pieces.push([img.alt, value => { img.alt = value; }]));
   pieces.push([document.title, value => { document.title = value; }]);
 }
 

@@ -40,11 +40,6 @@
 <main id="contenido">
 
 <section class="hero" id="inicio">
-  <div class="term" role="group" aria-label="Terminal" data-same>
-    <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>yusuf@granada</span></div>
-    <div class="term-screen" data-screen tabindex="0" role="log" aria-label="Terminal"><p>Yusuf Coletti</p></div>
-    <div class="term-commands" data-commands></div>
-  </div>
   <div class="hero-text">
     <h1 data-same><span class="line"><span data-hello>Hola, soy</span></span> <span class="line"><span data-hello>Yusuf.</span></span></h1>
     <p class="lead">Consultor informático. Implanto sistemas de gestión y automatizo procesos para empresas.</p>
@@ -59,6 +54,16 @@
       <button type="button" aria-pressed="false" data-lang="fr" data-text="Salut, je suis|Yusuf."><span data-same lang="fr">Français</span> <small>Básico</small></button>
       <button type="button" aria-pressed="false" data-lang="de" data-text="Hallo, ich bin|Yusuf."><span data-same lang="de">Deutsch</span> <small>Básico</small></button>
       <button type="button" aria-pressed="false" data-lang="ar" data-text="مرحبًا، أنا|يوسف."><span data-same lang="ar">العربية</span> <small>Básico</small></button>
+    </div>
+  </div>
+  <div class="term" role="group" aria-label="Terminal" data-term data-same>
+    <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>yusuf@granada</span></div>
+    <div class="term-screen" data-screen aria-live="polite">
+      <form class="term-line" data-line>
+        <span class="term-prompt" aria-hidden="true">~</span>
+        <input type="text" placeholder=" " autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="40">
+        <i class="term-cursor" aria-hidden="true"></i>
+      </form>
     </div>
   </div>
 </section>
@@ -80,6 +85,11 @@
 <section class="wrap projects" id="proyectos">
   <h2 data-reveal>Proyectos</h2>
   <article class="feature">
+    <div class="phones" data-phones>
+      <img src="assets/navaja-reservar.webp" width="780" height="1688" loading="lazy" alt="Navaja: elegir servicio al pedir cita">
+      <img src="assets/navaja-perfil.webp" width="780" height="1688" loading="lazy" alt="Navaja: perfil de un profesional con sus trabajos">
+      <img src="assets/navaja-agenda.webp" width="780" height="1688" loading="lazy" alt="Navaja: agenda del día de un profesional">
+    </div>
     <div class="feature-text" data-reveal>
       <h3>Navaja</h3>
       <div>
@@ -243,12 +253,19 @@
 <footer class="contact" id="contacto">
   <canvas class="field-dark" data-field-dark aria-hidden="true"></canvas>
   <div class="wrap">
-    <h2 data-reveal>¿Hablamos?</h2>
-    <p data-reveal>Estoy abierto a nuevas oportunidades y a colaborar en proyectos de tecnología, datos e inteligencia artificial.</p>
-    <p class="mail" data-reveal><a href="mailto:yusufcoletti@gmail.com">yusufcoletti@gmail.com</a></p>
-    <button class="btn btn-light" type="button" data-copy="yusufcoletti@gmail.com" data-reveal><span aria-live="polite">Copiar correo</span></button>
-    <a class="link gh" href="https://github.com/yusufcoletti" data-reveal>Ver mi GitHub</a>
-    <a class="link gh" href="https://www.linkedin.com/in/yusuf-luigi-coletti-12b86b238/" data-reveal>LinkedIn</a>
+    <div class="contact-text">
+      <h2 data-reveal>¿Hablamos?</h2>
+      <p data-reveal>Estoy abierto a nuevas oportunidades y a colaborar en proyectos de tecnología, datos e inteligencia artificial.</p>
+      <p class="contact-links" data-reveal><a class="link" href="https://github.com/yusufcoletti">GitHub</a> <a class="link" href="https://www.linkedin.com/in/yusuf-luigi-coletti-12b86b238/">LinkedIn</a></p>
+    </div>
+    <form class="form" data-form data-reveal>
+      <label>Nombre<input name="name" autocomplete="name" maxlength="80" required></label>
+      <label>Tu correo<input name="email" type="email" autocomplete="email" maxlength="120" required></label>
+      <label class="wide">Mensaje<textarea name="message" rows="4" maxlength="4000" required></textarea></label>
+      <input class="trap" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn btn-light" type="submit">Enviar mensaje</button>
+      <p class="form-note" role="status" data-status>Me llega por correo a través de FormSubmit.</p>
+    </form>
   </div>
 </footer>
 </body>
