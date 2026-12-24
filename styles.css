@@ -33,12 +33,18 @@ section,footer{scroll-margin-top:56px}
 .wrap{max-width:1520px;margin-inline:auto;padding-inline:var(--gutter)}
 .meta,.note{color:var(--soft)}
 
-/* Azulejos de fondo: pajarita, hueso y estrella con cruz */
-.birds,.bones,.starry{position:relative;isolation:isolate}
-.birds::before,.bones::before,.starry::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);opacity:.15;-webkit-mask:linear-gradient(transparent,#000 100px,#000 calc(100% - 100px),transparent);mask:linear-gradient(transparent,#000 100px,#000 calc(100% - 100px),transparent)}
-.birds::before{background:url(assets/pajarita.svg) 50% 0/132px}
-.bones::before{background:url(assets/hueso.svg) 50% 0/132px}
-.starry::before{background:url(assets/estrella.svg) 50% 0/112px}
+/* Azulejos de fondo: un motivo nazarí distinto en cada sección */
+.tiled{position:relative;isolation:isolate}
+.tiled::before,.projects::after{content:"";position:absolute;z-index:-1;top:-40px;bottom:-40px;left:50%;width:100vw;transform:translateX(-50%);opacity:.17;pointer-events:none;-webkit-mask:linear-gradient(transparent,#000 120px,#000 calc(100% - 120px),transparent);mask:linear-gradient(transparent,#000 120px,#000 calc(100% - 120px),transparent)}
+.about::before{background:url(assets/pajarita.svg) 50% 0/140px}
+.projects::before{background:url(assets/ocho.svg) 50% 0/170px;bottom:46%}
+.projects::after{background:url(assets/sello.svg) 50% 0/118px;top:54%;margin-top:-80px}
+.systems::before{background:url(assets/seis.svg) 50% 0/210px}
+#experiencia::before{background:url(assets/hueso.svg) 50% 0/140px}
+.study::before{background:url(assets/doce-seis.svg) 50% 0/300px}
+#herramientas::before{background:url(assets/doce.svg) 50% 0/230px}
+#forma-de-trabajar::before{background:url(assets/pajarita.svg) 50% 0/112px}
+.langs::before{background:url(assets/ocho-fina.svg) 50% 0/180px;bottom:0}
 
 /* Cabecera */
 .top{position:fixed;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:24px;height:64px;padding-inline:var(--gutter);font-size:16px;transition:transform .5s var(--ease),background-color .3s}
@@ -175,7 +181,7 @@ h1{font-size:clamp(76px,11.6vw,196px);line-height:.92;letter-spacing:-.045em;mar
 
 /* Contacto */
 .contact{position:relative;overflow:hidden;background:var(--deep);color:#fff;padding-block:var(--gap) clamp(56px,7vw,104px)}
-.contact::before{content:"";position:absolute;inset:0;background:url(assets/estrella.svg) 100% 0/clamp(96px,10vw,150px);filter:brightness(0) invert(1);opacity:.05}
+.contact::before{content:"";position:absolute;inset:0;background:url(assets/doce-seis.svg) 100% 0/clamp(250px,24vw,360px);filter:brightness(0) invert(1);opacity:.055}
 .contact .wrap{position:relative}
 .contact p{max-width:32em;margin-top:22px;color:#ecd6c9}
 .contact .mail{max-width:none;margin:clamp(44px,7vw,110px) 0 28px;font-size:clamp(27px,6.6vw,112px);font-weight:560;letter-spacing:-.04em;line-height:1.15;color:#fff}
@@ -222,4 +228,5 @@ h1{font-size:clamp(76px,11.6vw,196px);line-height:.92;letter-spacing:-.045em;mar
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js [data-reveal],.js .phones img,.js .tiles li{opacity:1;transform:none}
 }
+@media (max-width:760px){.tiled::before,.projects::after{opacity:.14}}
 @media (max-width:350px){.top{font-size:14.5px}}
