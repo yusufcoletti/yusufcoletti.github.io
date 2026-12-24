@@ -24,14 +24,10 @@ $$('[data-reveal], [data-bars], [data-scores]').forEach(el => seen.observe(el));
 
 // La cabecera se aparta al bajar y vuelve al subir
 const top_ = $('[data-top]');
-const arches = $$('[data-depth]');
 let last = scrollY, queued = false;
 function onScroll() {
   queued = false;
   const y = scrollY;
-  // al bajar se avanza por la galería: los arcos cercanos se abren antes
-  const walk = reduce.matches ? 0 : clamp(y / innerHeight);
-  arches.forEach(arch => arch.style.setProperty('--z', 1 + walk * 1.5 / arch.dataset.depth ** .7));
   top_.classList.toggle('solid', y > $('.hero').offsetHeight - 64);
   if (Math.abs(y - last) > 6) {
     top_.classList.toggle('away', y > last && y > 120);
@@ -45,13 +41,14 @@ reduce.addEventListener('change', queue);
 onScroll();
 
 // Idioma: cambia toda la página y se recuerda para la próxima visita
-const hello = $('[data-hello]');
+const hello = $$('[data-hello]');
 const root = document.documentElement;
 let swap;
 function speak(button) {
   setLanguage(button.dataset.lang);
-  hello.textContent = button.dataset.text;
+  button.dataset.text.split('|').forEach((text, i) => { hello[i].textContent = text; });
   $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b === button));
+  document.dispatchEvent(new Event('idioma'));
 }
 $$('[data-lang]').forEach(button => button.addEventListener('click', () => {
   clearTimeout(swap);

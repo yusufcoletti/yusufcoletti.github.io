@@ -20,6 +20,7 @@
 <script src="idiomas.js" defer></script>
 <script src="geometria.js" defer></script>
 <script src="main.js" defer></script>
+<script src="terminal.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -39,40 +40,25 @@
 <main id="contenido">
 
 <section class="hero" id="inicio">
-  <svg class="arch" viewBox="0 0 400 620" aria-hidden="true">
-    <clipPath id="arco"><path d="M23.8 620.0L23.8 267.2A190.0 190.0 0 1 1 376.2 267.2L376.2 620.0Z"/></clipPath>
-    <g clip-path="url(#arco)">
-      <path d="M23.8 620.0L23.8 267.2A190.0 190.0 0 1 1 376.2 267.2L376.2 620.0Z" fill="#7a3423"/>
-      <path data-depth="1" d="M63.5 568.7L63.5 295.3A147.2 147.2 0 1 1 336.5 295.3L336.5 568.7Z" fill="#97452f"/>
-      <path data-depth="2" d="M94.3 528.8L94.3 317.1A114.0 114.0 0 1 1 305.7 317.1L305.7 528.8Z" fill="#b4603f"/>
-      <path data-depth="3" d="M118.6 497.3L118.6 334.3A87.8 87.8 0 1 1 281.4 334.3L281.4 497.3Z" fill="#cd8361"/>
-      <path data-depth="4" d="M138.0 472.3L138.0 348.1A66.9 66.9 0 1 1 262.0 348.1L262.0 472.3Z" fill="#e2ad8d"/>
-      <path data-depth="5" d="M153.5 452.2L153.5 359.0A50.2 50.2 0 1 1 246.5 359.0L246.5 452.2Z" fill="#f3d8c2"/>
-      <path data-depth="6" d="M165.8 436.2L165.8 367.8A36.9 36.9 0 1 1 234.2 367.8L234.2 436.2Z" fill="#fdf6ec"/>
-      <path d="M165.8 436.2L234.2 436.2L350 620L140 620Z" fill="#fdf6ec" opacity=".2"/>
-    </g>
-  </svg>
+  <div class="term" role="group" aria-label="Terminal" data-same>
+    <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>yusuf@granada</span></div>
+    <div class="term-screen" data-screen tabindex="0" role="log" aria-label="Terminal"><p>Yusuf Coletti</p></div>
+    <div class="term-commands" data-commands></div>
+  </div>
   <div class="hero-text">
-    <h1><span class="line"><span>Yusuf</span></span> <span class="line"><span>Coletti</span></span></h1>
+    <h1 data-same><span class="line"><span data-hello>Hola, soy</span></span> <span class="line"><span data-hello>Yusuf.</span></span></h1>
     <p class="lead">Consultor informático. Implanto sistemas de gestión y automatizo procesos para empresas.</p>
     <div class="actions">
       <a class="btn" href="#contacto">Contactar</a>
       <a class="link" href="#proyectos">Ver proyectos</a>
     </div>
-  </div>
-</section>
-
-<section class="langs" id="idiomas" data-langs>
-  <div class="wrap">
-    <h2 class="sr">Idiomas</h2>
-    <p class="hello" aria-live="polite"><span data-hello lang="es">Hola, soy Yusuf.</span></p>
     <div class="lang-list" role="group" aria-label="Elegir idioma de la página">
-      <button type="button" aria-pressed="true" data-lang="es" data-text="Hola, soy Yusuf."><span data-same lang="es">Español</span> <small>Nativo</small></button>
-      <button type="button" aria-pressed="false" data-lang="it" data-text="Ciao, sono Yusuf."><span data-same lang="it">Italiano</span> <small>Nativo</small></button>
-      <button type="button" aria-pressed="false" data-lang="en" data-text="Hi, I’m Yusuf."><span data-same lang="en">English</span> <small>C1</small></button>
-      <button type="button" aria-pressed="false" data-lang="fr" data-text="Salut, moi c’est Yusuf."><span data-same lang="fr">Français</span> <small>Básico</small></button>
-      <button type="button" aria-pressed="false" data-lang="de" data-text="Hallo, ich bin Yusuf."><span data-same lang="de">Deutsch</span> <small>Básico</small></button>
-      <button type="button" aria-pressed="false" data-lang="ar" data-text="مرحبًا، أنا يوسف."><span data-same lang="ar">العربية</span> <small>Básico</small></button>
+      <button type="button" aria-pressed="true" data-lang="es" data-text="Hola, soy|Yusuf."><span data-same lang="es">Español</span> <small>Nativo</small></button>
+      <button type="button" aria-pressed="false" data-lang="it" data-text="Ciao, sono|Yusuf."><span data-same lang="it">Italiano</span> <small>Nativo</small></button>
+      <button type="button" aria-pressed="false" data-lang="en" data-text="Hi, I’m|Yusuf."><span data-same lang="en">English</span> <small>C1</small></button>
+      <button type="button" aria-pressed="false" data-lang="fr" data-text="Salut, je suis|Yusuf."><span data-same lang="fr">Français</span> <small>Básico</small></button>
+      <button type="button" aria-pressed="false" data-lang="de" data-text="Hallo, ich bin|Yusuf."><span data-same lang="de">Deutsch</span> <small>Básico</small></button>
+      <button type="button" aria-pressed="false" data-lang="ar" data-text="مرحبًا، أنا|يوسف."><span data-same lang="ar">العربية</span> <small>Básico</small></button>
     </div>
   </div>
 </section>
@@ -262,6 +248,7 @@
     <p class="mail" data-reveal><a href="mailto:yusufcoletti@gmail.com">yusufcoletti@gmail.com</a></p>
     <button class="btn btn-light" type="button" data-copy="yusufcoletti@gmail.com" data-reveal><span aria-live="polite">Copiar correo</span></button>
     <a class="link gh" href="https://github.com/yusufcoletti" data-reveal>Ver mi GitHub</a>
+    <a class="link gh" href="https://www.linkedin.com/in/yusuf-luigi-coletti-12b86b238/" data-reveal>LinkedIn</a>
   </div>
 </footer>
 </body>

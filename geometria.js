@@ -62,7 +62,6 @@
     rayos: { size: 160, hex: 1, ...outline(star(12, .52)) },
   };
   const PLACES = [
-    ['#inicio', 'ocho'], ['#idiomas', 'dieciseis'], ['#sobre-mi', 'lucero'], ['#proyectos', 'cuatro'], ['.details', 'ocho'], ['.project-list', 'doce'],
     ['#sistemas', 'seis'], ['#experiencia', 'pajarita'], ['#formacion', 'flor'], ['#herramientas', 'rayos'],
     ['#forma-de-trabajar', 'lucero'], ['#contacto', 'dieciseis'],
   ].map(([place, motif]) => ({ el: document.querySelector(place), motif: MOTIFS[motif] }));
