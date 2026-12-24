@@ -93,7 +93,7 @@
 
 <section class="wrap projects" id="proyectos">
   <h2 data-reveal>Proyectos</h2>
-  <article class="feature">
+  <article class="feature panel">
     <div class="phones" data-phones>
       <figure>
         <div class="phone feed" data-feed>
@@ -120,7 +120,8 @@
         <figcaption>Agenda</figcaption>
       </figure>
     </div>
-    <div class="feature-text" data-reveal>
+    <div class="feature-body">
+    <div class="feature-text">
       <h3>Navaja</h3>
       <div>
         <p>Red social para profesionales que trabajan con cita, como barberos, tatuadores o entrenadores. Enseñan su trabajo, llevan su agenda y sus clientes reservan desde cualquier foto.</p>
@@ -128,7 +129,7 @@
       </div>
     </div>
     <div class="details">
-      <div data-reveal>
+      <div>
         <h4>Para el profesional</h4>
         <ul>
           <li>Perfil con fotos, vídeos, servicios y precios</li>
@@ -137,7 +138,7 @@
           <li>Negocios con varios profesionales</li>
         </ul>
       </div>
-      <div data-reveal>
+      <div>
         <h4>Para el cliente</h4>
         <ul>
           <li>Buscador y mapa por especialidad</li>
@@ -146,7 +147,7 @@
           <li>Comentarios y mensajes privados</li>
         </ul>
       </div>
-      <div data-reveal>
+      <div>
         <h4>Cómo está hecha</h4>
         <ul>
           <li>Web con React y Vite</li>
@@ -156,11 +157,13 @@
         </ul>
       </div>
     </div>
+    </div>
   </article>
   <ul class="project-list">
     <li data-reveal>
-      <a class="project" href="https://github.com/suliman-mimon/guiame">
-        <h3>GuiaMe</h3>
+      <a class="project panel" href="https://github.com/suliman-mimon/guiame">
+        <div class="shot"><img src="assets/guiame-panel.webp" width="1200" height="750" loading="lazy" alt="GuiaMe: panel del profesional con el progreso de cada estudiante"></div>
+        <h3><span>GuiaMe</span></h3>
         <div>
           <p>Agenda digital accesible para el alumnado del CEE Fundación Purísima Concepción, en Granada. Cada estudiante sigue su día paso a paso con pictogramas, y sus profesionales ven el progreso en tiempo real.</p>
           <dl class="spec">
@@ -172,8 +175,9 @@
       </a>
     </li>
     <li data-reveal>
-      <a class="project" href="https://github.com/yusufcoletti/MuseoMovil">
-        <h3>MuseoMóvil</h3>
+      <a class="project panel" href="https://github.com/yusufcoletti/MuseoMovil">
+        <div class="shot plane"><i role="img" aria-label="MuseoMóvil: avión Demoiselle en 3D" data-plane></i></div>
+        <h3><span>MuseoMóvil</span></h3>
         <div>
           <p>Aplicación Android para un museo de aviación. Tiene catálogo, visita guiada, asistente, lectura de etiquetas NFC y realidad aumentada con puntos que explican cada parte del avión.</p>
           <dl class="spec">
@@ -187,12 +191,13 @@
   </ul>
 </section>
 
-<section class="wrap split systems" id="sistemas">
-  <div data-reveal>
+<section class="wrap block" id="sistemas">
+<div class="panel split dark" data-reveal>
+  <div>
     <h2>Todo en un mismo sistema</h2>
     <p class="note">Trabajo con Odoo: módulos de gestión y aplicaciones a medida.</p>
   </div>
-  <dl class="modules" data-reveal>
+  <dl class="modules">
     <div><dt>CRM</dt><dd>Clientes y oportunidades</dd></div>
     <div><dt>Punto de venta</dt><dd>Cobro en tienda</dd></div>
     <div><dt>Tienda online</dt><dd>Catálogo y pedidos</dd></div>
@@ -202,12 +207,14 @@
     <div><dt>Contabilidad</dt><dd>Cuentas e impuestos</dd></div>
     <div><dt>Apps a medida</dt><dd>Lo que no viene de serie</dd></div>
   </dl>
+</div>
 </section>
 
-<section class="wrap split" id="experiencia">
-  <h2 data-reveal>Experiencia</h2>
+<section class="wrap block" id="experiencia">
+<div class="panel work" data-reveal>
+  <h2>Experiencia</h2>
   <div class="roles">
-    <article data-reveal>
+    <article>
       <h3>Consultor informático</h3>
       <p class="meta">Coletti Consulting, desde enero de 2025</p>
       <p>Desarrollo proyectos de consultoría informática, tecnológica y de transformación digital.</p>
@@ -217,7 +224,7 @@
         <li><strong>Automatización.</strong> Implanto soluciones ERP y CRM para que los proyectos energéticos sean más eficientes y sostenibles.</li>
       </ul>
     </article>
-    <article data-reveal>
+    <article>
       <h3>Administrador</h3>
       <p class="meta">Natuhal S.L., desde diciembre de 2024</p>
       <p>Llevo la gestión completa de un establecimiento especializado en productos alimentarios.</p>
@@ -228,19 +235,22 @@
       </ul>
     </article>
   </div>
+</div>
 </section>
 
-<section class="study" id="formacion">
-  <div class="wrap">
-    <h2 class="study-title" data-reveal>16 asignaturas superadas en un solo curso, mientras trabajaba.</h2>
+<section class="wrap block" id="formacion">
+  <div class="panel study" data-reveal>
+    <div class="study-top">
+    <h2 class="study-title">16 asignaturas superadas en un solo curso, mientras trabajaba.</h2>
     <div class="bars" data-bars aria-hidden="true"></div>
+    </div>
     <div class="study-grid">
-      <div data-reveal>
+      <div>
         <h3>Doble Grado en Ingeniería Informática y ADE</h3>
         <p class="meta">Universidad de Granada, 2022–2027</p>
         <p>Con dos menciones: Inteligencia Artificial y Sistemas de Información.</p>
       </div>
-      <dl class="courses" data-reveal>
+      <dl class="courses">
         <div><dt>Tech &amp; Design Innovation Workshop</dt><dd>Ganador</dd></div>
         <div><dt>Python para principiantes</dt><dd>SAP</dd></div>
         <div><dt>Introducción al Desarrollo Web</dt><dd>Google</dd></div>
@@ -252,19 +262,22 @@
   </div>
 </section>
 
-<section class="wrap split" id="herramientas">
-  <h2 data-reveal>Herramientas</h2>
+<section class="wrap block" id="herramientas">
+<div class="panel split sand" data-reveal>
+  <h2>Herramientas</h2>
   <dl class="tools">
-    <div data-reveal><dt>Programación</dt><dd>Python, Java, C, C++ y CLIPS. Programación orientada a objetos, estructuras de datos y algoritmos</dd></div>
-    <div data-reveal><dt>Web</dt><dd>JavaScript, PHP, Ruby, HTML y CSS</dd></div>
-    <div data-reveal><dt>Gestión</dt><dd>Odoo: CRM, punto de venta, tienda online, contabilidad, inventario, compras, facturación y aplicaciones a medida</dd></div>
-    <div data-reveal><dt>Inteligencia artificial</dt><dd>Modelos y herramientas para desarrollar más rápido, automatizar y analizar negocio</dd></div>
-    <div data-reveal><dt>Sistemas</dt><dd>Linux, línea de comandos, Bash y redes</dd></div>
+    <div><dt>Programación</dt><dd>Python, Java, C, C++ y CLIPS. Programación orientada a objetos, estructuras de datos y algoritmos</dd></div>
+    <div><dt>Web</dt><dd>JavaScript, PHP, Ruby, HTML y CSS</dd></div>
+    <div><dt>Gestión</dt><dd>Odoo: CRM, punto de venta, tienda online, contabilidad, inventario, compras, facturación y aplicaciones a medida</dd></div>
+    <div><dt>Inteligencia artificial</dt><dd>Modelos y herramientas para desarrollar más rápido, automatizar y analizar negocio</dd></div>
+    <div><dt>Sistemas</dt><dd>Linux, línea de comandos, Bash y redes</dd></div>
   </dl>
+</div>
 </section>
 
-<section class="wrap split" id="forma-de-trabajar">
-  <div data-reveal>
+<section class="wrap block" id="forma-de-trabajar">
+<div class="panel ways" data-reveal>
+  <div>
     <h2>Forma de trabajar</h2>
     <p class="note">Evaluación de Kodo People, sobre 100. Destaca mi eficiencia social, diligencia, pensamiento analítico y cooperatividad.</p>
   </div>
@@ -276,6 +289,7 @@
     <div style="--v:.761"><dt>Pensamiento crítico</dt><dd>76,1</dd></div>
     <div style="--v:.744"><dt>Motivación intrínseca</dt><dd>74,4</dd></div>
   </dl>
+</div>
 </section>
 
 </main>

@@ -24,12 +24,22 @@ $$('[data-reveal], [data-bars], [data-scores], [data-phones]').forEach(el => see
 
 // Navaja: el scroll de la página recorre las publicaciones y los pasos de la cita
 const phones = $('[data-phones]'), feed = $('[data-feed]'), steps = $('[data-steps]');
+const plane = $('[data-plane]');
 function movePhones() {
   const { top, bottom, height } = phones.getBoundingClientRect();
   if (bottom < 0 || top > innerHeight) return;
   const p = reduce.matches ? 0 : clamp((innerHeight * .75 - top) / (innerHeight * .55 + height * .6));
   feed.style.setProperty('--p', p.toFixed(4));
   steps.dataset.step = reduce.matches ? 1 : Math.min(2, Math.floor(p * 3));
+}
+
+// MuseoMóvil: el avión gira con el scroll (24 vistas en una sola imagen, 6 por fila)
+function turnPlane() {
+  const { top, bottom, height } = plane.getBoundingClientRect();
+  if (bottom < 0 || top > innerHeight) return;
+  const view = reduce.matches ? 12 : Math.round(clamp((innerHeight - top) / (innerHeight + height)) * 23);
+  plane.style.setProperty('--x', view % 6);
+  plane.style.setProperty('--y', Math.floor(view / 6));
 }
 
 // La cabecera se aparta al bajar y vuelve al subir
@@ -39,6 +49,7 @@ function onScroll() {
   queued = false;
   const y = scrollY;
   movePhones();
+  turnPlane();
   top_.classList.toggle('solid', y > $('.hero').offsetHeight - 64);
   if (Math.abs(y - last) > 6) {
     top_.classList.toggle('away', y > last && y > 120);

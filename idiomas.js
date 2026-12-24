@@ -195,6 +195,8 @@ const TEXTS = {
   'Navaja: elegir día y hora': ['Navaja: scelta di giorno e ora', 'Navaja: choosing a day and time', 'Navaja : choix du jour et de l’heure', 'Navaja: Auswahl von Tag und Uhrzeit', 'Navaja: اختيار اليوم والساعة'],
   'Navaja: confirmar la cita': ['Navaja: conferma dell’appuntamento', 'Navaja: confirming the appointment', 'Navaja : confirmation du rendez-vous', 'Navaja: Termin bestätigen', 'Navaja: تأكيد الموعد'],
   'Navaja: agenda del día de un barbero': ['Navaja: agenda del giorno di un barbiere', 'Navaja: a barber’s daily schedule', 'Navaja : agenda du jour d’un barbier', 'Navaja: Tagesplan eines Barbiers', 'Navaja: جدول يوم حلاق'],
+  'GuiaMe: panel del profesional con el progreso de cada estudiante': ['GuiaMe: pannello del professionista con i progressi di ogni studente', 'GuiaMe: staff dashboard with each student’s progress', 'GuiaMe : tableau de bord du professionnel avec les progrès de chaque élève', 'GuiaMe: Übersicht für Fachkräfte mit dem Fortschritt der Lernenden', 'GuiaMe: لوحة المختص مع تقدم كل طالب'],
+  'MuseoMóvil: avión Demoiselle en 3D': ['MuseoMóvil: aereo Demoiselle in 3D', 'MuseoMóvil: Demoiselle aircraft in 3D', 'MuseoMóvil : avion Demoiselle en 3D', 'MuseoMóvil: Flugzeug Demoiselle in 3D', 'MuseoMóvil: طائرة Demoiselle ثلاثية الأبعاد'],
   'Inicio': ['Home', 'Home', 'Accueil', 'Startseite', 'الرئيسية'],
   'Perfil': ['Profilo', 'Profile', 'Profil', 'Profil', 'الملف الشخصي'],
   'Pedir cita': ['Prenotare', 'Booking', 'Prendre rendez-vous', 'Termin buchen', 'حجز موعد'],

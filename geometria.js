@@ -133,7 +133,7 @@
     if (top < innerHeight) {
       const [ink] = fit(dark);
       ink.translate(0, -top);
-      ink.fillStyle = 'rgb(214 146 114 / .1)';
+      ink.fillStyle = 'rgb(214 146 114 / .06)';
       ink.fill(path);
     }
   }
