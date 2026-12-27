@@ -137,9 +137,9 @@ h1{font-size:calc(clamp(72px,min(12.4vw,21.5svh),230px)*var(--fit,1));line-heigh
 .phones figure{flex:0 1 272px;min-width:0;margin:0}
 .phones figure:nth-child(even){margin-top:clamp(28px,4vw,60px)}
 .phones figcaption{margin-top:14px;text-align:center;font-size:15px;color:var(--deep)}
-.phone{position:relative;aspect-ratio:624/1350;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:clamp(20px,2.2vw,32px)}
+.phone{position:relative;aspect-ratio:624/1350;overflow:hidden;background:#f2f3f8;border:1px solid var(--line);border-radius:clamp(20px,2.2vw,32px)}
 .phone img{display:block;width:100%;height:auto}
-.feed img:first-child{margin-top:41.5%;will-change:transform;transform:translateY(calc(var(--p,0)*-77.8%))}
+.feed img:first-child{margin-top:44.6%;will-change:transform;transform:translateY(calc(var(--p,0)*-80.6%))}
 .feed img:nth-child(2){position:absolute;top:0}
 .feed img:nth-child(3){position:absolute;bottom:0}
 .steps img{position:absolute;inset:0;opacity:0;transition:opacity .45s var(--ease)}
@@ -154,6 +154,7 @@ h1{font-size:calc(clamp(72px,min(12.4vw,21.5svh),230px)*var(--fit,1));line-heigh
 .feature-text h3{font-size:clamp(28px,3.2vw,48px);letter-spacing:-.02em}
 .feature-text p{max-width:36em}
 .feature-text .meta{margin-top:10px}
+.feature-text .btn{margin-top:22px}
 
 /* Detalle de los proyectos */
 .details{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:clamp(36px,4vw,60px)}

@@ -22,7 +22,7 @@
       names: { es: 'proyectos', it: 'progetti', fr: 'projets', de: 'projekte' },
       also: 'proyecto project ls',
       reply: () => [
-        ['Navaja', 'name', '#proyectos'], [translate('Proyecto propio, en desarrollo.'), 'dim'],
+        ['Mauaid', 'name', 'https://mauaid.com'], [translate('Proyecto propio, en desarrollo.'), 'dim'],
         ['GuiaMe', 'name', 'https://github.com/suliman-mimon/guiame'], [translate('Proyecto en equipo, Universidad de Granada, 2026'), 'dim'],
         ['MuseoMóvil', 'name', 'https://github.com/yusufcoletti/MuseoMovil'], [translate('Proyecto en equipo, 2025 y 2026'), 'dim'],
       ],

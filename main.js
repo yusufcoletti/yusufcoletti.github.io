@@ -22,7 +22,7 @@ const seen = new IntersectionObserver(entries => {
 }, { rootMargin: '0px 0px -10% 0px' });
 $$('[data-reveal], [data-bars], [data-scores], [data-phones]').forEach(el => seen.observe(el));
 
-// Navaja: el scroll de la página recorre las publicaciones y los pasos de la cita
+// Mauaid: el scroll de la página recorre las publicaciones y los pasos de la cita
 const phones = $('[data-phones]'), feed = $('[data-feed]'), steps = $('[data-steps]');
 const plane = $('[data-plane]');
 function movePhones() {
